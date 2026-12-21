@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registro da equipe CCM</title>
+<meta name="claude:search" content="Formulário de celular para equipes de campo registrarem chegada, início, desvio, conclusão ou pedido de inclusão de uma OM. A pessoa escolhe a ação, digita o número da OM e o local, e a página envia o registro com horário e localização para a planilha do CCM. Visual verde e branco, botões grandes.">
+<meta name="theme-color" content="#006b63">
+<style>
+:root{color-scheme:light;--g:#006b63;--tinta:#15383b;--suave:#4f6b69;--linha:#d3e1de;--fundo:#f5f8f7;--erro:#a3202f}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.45 Arial,'Segoe UI',sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #48bcb1;outline-offset:2px}.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--g);color:#fff;border-top:6px solid #e5b729}header>div{max-width:560px;margin:auto;padding:12px 16px 16px}
+header .linha{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}header .linha button{background:none;border:0;color:#fff;text-decoration:underline;padding:10px 0;font-size:14px}
+h1{font-size:24px;line-height:1.2;margin:6px 0 0}main{max-width:560px;margin:auto;padding:4px 16px 48px}h2{font-size:18px;margin:24px 0 10px}
+form{display:grid;gap:20px;margin-top:18px}label.t,legend{display:block;font-weight:700;margin-bottom:7px;padding:0}fieldset{border:0;margin:0;padding:0}
+input:not([type=radio]),select,textarea{width:100%;min-height:52px;padding:12px;border:1.5px solid #9db8b4;border-radius:10px;background:#fff;font-size:17px}textarea{min-height:110px;resize:vertical}
+#om{font-size:22px;font-weight:700;letter-spacing:.5px}.ajuda{font-size:14.5px;color:var(--suave);margin:6px 0 0}.erro{color:var(--erro);font-weight:700;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:12px;border:1.5px solid var(--g);background:var(--g);color:#fff;font-weight:700;padding:12px 16px;text-decoration:none;text-align:center}.btn.alt{background:#fff;color:var(--g)}.btn:disabled{opacity:.6}
+.link{background:none;border:0;color:var(--g);font-weight:700;text-decoration:underline;padding:10px 0;text-align:left}
+</style></head><body>
+<header><div><div class="linha"><span id="quem">Centro de Monitoramento</span><button type="button" id="trocar" class="hidden">Trocar</button></div><h1 id="titulo">Registro da equipe</h1></div></header>
+<main>
+
+<style>
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px}.cab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.cab b{font-size:17px}
+.sit{font-size:13.5px;font-weight:700;border-radius:20px;padding:4px 10px;background:#fdf0d2;color:#6b4a00;white-space:nowrap}.sit.ok{background:#dff3e8;color:#0a6031}.sit.ruim{background:#fce5e8;color:#8e2433}
+#gps svg{width:22px;height:22px;flex:none}.hora{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hora b{font-size:26px}
+.opcoes{display:grid;gap:8px}.opcoes label{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:12px 14px;min-height:60px;font-weight:700;line-height:1.25}
+.opcoes input,.escolhas input{width:22px;height:22px;accent-color:var(--g);flex:none;margin:0}.opcoes label:has(:checked){border-color:var(--g);background:#e7f5f1;box-shadow:inset 5px 0 0 var(--g)}
+.escolhas{display:grid;gap:8px}.escolhas.lado{grid-template-columns:1fr 1fr}.escolhas label{display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid #bcd0cc;border-radius:10px;padding:11px 12px;min-height:52px;line-height:1.25}.escolhas label:has(:checked){border-color:var(--g);background:#e7f5f1;font-weight:700}
+</style>
+<section id="tPrincipal" class="hidden"><div id="pend" class="passo espera hidden" style="margin-top:18px"><span id="pendTxt" role="status"></span><button type="button" class="link" id="pendBtn">Enviar agora</button></div><form id="f" novalidate>
+ <div class="cartao"><div class="cab"><b>Localização</b><span id="locSit" class="sit">Não capturada</span></div>
+  <button type="button" class="btn" id="gps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="gpsTxt">Capturar localização</span></button>
+  <p class="ajuda" id="locInfo" role="status"></p>
+  <button type="button" class="link" id="abrirManual">Não deu? Selecionar o local</button>
+  <div id="manual" class="hidden" style="display:grid;gap:10px"><label class="t" for="locSel" style="margin:0">Onde a equipe está?</label><select id="locSel"><option value="">Selecione…</option><option>Ferrovia</option><option>Porto</option><option>Pelotização</option><option>Matricial</option><option value="outro">Outro local (descrever)</option></select><input id="locTxt" class="hidden" maxlength="80" placeholder="Descreva o local" aria-label="Descreva o local"></div>
+ </div>
+ <fieldset><legend>O que você deseja fazer?</legend><div class="opcoes" id="opcoes"></div></fieldset>
+ <div data-p="om"><label class="t" for="om" id="lOm">Número da OM</label><input id="om" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Digite o número"></div>
+ <div data-p="desvio"><label class="t" for="descDesvio">Descreva o desvio</label><textarea id="descDesvio" maxlength="400" placeholder="O que aconteceu e o que está impedindo a atividade"></textarea></div>
+ <fieldset data-p="desvio"><legend>Solicitar inclusão de outra OM?</legend><div class="escolhas lado"><label><input type="radio" name="outra" id="outraSim" value="Sim">Sim</label><label><input type="radio" name="outra" id="outraNao" value="Não">Não</label></div></fieldset>
+ <div data-p="outra"><label class="t" for="omNova">Número da nova OM</label><input id="omNova" inputmode="numeric" maxlength="14" autocomplete="off"><p class="ajuda">Se o fiscal ainda vai definir a OM, deixe em branco.</p></div>
+ <fieldset data-p="inclusao"><legend>A inclusão é proveniente de:</legend><div class="escolhas"><label><input type="radio" name="motivo" id="motDesvio" value="Desvio na atividade programada">Desvio na atividade programada</label><label><input type="radio" name="motivo" id="motOport" value="Atividade concluída antes do previsto (oportunidade)">Atividade concluída antes do previsto (oportunidade)</label></div></fieldset>
+ <div data-p="om" class="cartao hora"><span>Horário do registro</span><b id="hora"></b></div>
+ <p class="erro" id="eForm" role="alert"></p>
+ <div data-p="om"><button class="btn" id="enviar">Enviar ao CCM</button></div>
+</form>
+
+<style>.envios{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--linha);border-radius:12px}.envios li{padding:11px 14px;display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;font-size:15.5px}.envios li+li{border-top:1px solid var(--linha)}.envios small{display:block;color:var(--suave);font-size:14px}.envios a{color:var(--g);font-weight:700;font-size:14.5px;padding:10px 0}</style>
+<div id="blocoEnvios" class="hidden"><h2>Meus registros de hoje</h2><ul class="envios" id="envios"></ul></div>
+</section>
+
+<style>.msg{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;margin:0}.passo{background:#e7f5f1;border-radius:12px;padding:12px 14px;font-weight:700;margin:0}.passo.espera{background:#fdf0d2;color:#6b4a00}.passo.ruim{background:#fce5e8;color:#8e2433}.passo .link{display:block;color:inherit}.pronto{display:grid;gap:14px;margin-top:18px}</style>
+<section id="tPronto" class="hidden"><div class="pronto"><p class="passo" id="estado" role="status"></p><button type="button" class="btn" id="novo">Fazer outro registro</button>
+ <a class="btn alt" id="whats" href="#" target="_blank" rel="noopener">Avisar também pelo WhatsApp</a><button type="button" class="btn alt" id="copiar">Copiar mensagem</button>
+ <p class="ajuda" id="dicaLocal"></p><pre class="msg" id="previa"></pre></div></section>
+
+<section id="tPerfil" class="hidden"><form id="fPerfil" novalidate><div><label class="t" for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="60"></div><div><label class="t" for="turma">Sua turma</label><input id="turma" list="turmas" autocapitalize="characters" maxlength="12" placeholder="Ex.: TMCI01"><datalist id="turmas"></datalist></div><p class="erro" id="ePerfil" role="alert"></p><button class="btn">Continuar</button><p class="ajuda">Seu nome e sua turma ficam guardados só neste celular.</p></form></section>
+</main>
+<script>
+{
+// ===== CONFIGURAÇÃO =====
+// Link do Apps Script, terminado em /exec
+const RECEBIMENTO='';
+// ========================
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OPCOES=[['chegada','Reportar chegada da equipe na frente de trabalho'],['inicio','Reportar início da atividade'],['desvio','Reportar desvio'],['conclusao_dia','Reportar conclusão da atividade prevista para o dia'],['inclusao','Solicitar inclusão de atividade'],['conclusao_total','Reportar conclusão da atividade completa']];
+const TURMAS=['TMCI','TMEL','TMHI','TMAL'].flatMap(p=>[1,2,3].map(n=>p+'0'+n));
+const mem={},ler=(k,p)=>{try{let v=localStorage.getItem('ccm_equipe_'+k);return v===null?(mem[k]??p):JSON.parse(v)}catch{return mem[k]??p}},gravar=(k,v)=>{mem[k]=v;try{localStorage.setItem('ccm_equipe_'+k,JSON.stringify(v))}catch{}};
+let perfil=ler('perfil',null),envios=ler('envios',[]),fila=ler('fila',[]),local=null,lendo=0,pararGps=()=>{},atual=null,msg='';
+const FUSO={timeZone:'America/Sao_Paulo'},hhmm=d=>d.toLocaleTimeString('pt-BR',{...FUSO,hour:'2-digit',minute:'2-digit'}),diaLocal=d=>d.toLocaleDateString('en-CA',FUSO);
+const dataHora=d=>d.toLocaleDateString('pt-BR',FUSO)+' '+hhmm(d);
+const marcado=n=>document.querySelector(`[name=${n}]:checked`)?.value||'';
+
+function tela(id){for(let t of ['tPerfil','tPrincipal','tPronto'])$(t).classList.toggle('hidden',t!==id);$('trocar').classList.toggle('hidden',id!=='tPrincipal');$('quem').textContent=perfil&&id!=='tPerfil'?perfil.nome+' | '+perfil.turma:'Centro de Monitoramento';$('titulo').textContent=id==='tPerfil'?'Identifique-se':id==='tPronto'?'Registro feito':'Registro da equipe';scrollTo(0,0)}
+function iniciar(){if(!perfil)return tela('tPerfil');tela('tPrincipal');ajustar();listar();gpsAutomatico()}
+$('turmas').innerHTML=TURMAS.map(t=>`<option value="${t}">`).join('');
+$('fPerfil').onsubmit=e=>{e.preventDefault();let n=$('nome').value.trim().replace(/\s+/g,' '),t=$('turma').value.trim().toUpperCase().replace(/\s/g,'');if(!n||!t){$('ePerfil').textContent='Preencha seu nome e sua turma.';return}$('ePerfil').textContent='';perfil={nome:n,turma:t};gravar('perfil',perfil);iniciar()};
+$('trocar').onclick=()=>{$('nome').value=perfil?.nome||'';$('turma').value=perfil?.turma||'';tela('tPerfil')};
+
+$('opcoes').innerHTML=OPCOES.map(([v,n])=>`<label><input type="radio" name="acao" id="op-${v}" value="${v}">${n}</label>`).join('');
+function ajustar(){let a=marcado('acao'),v={om:!!a,desvio:a==='desvio',outra:a==='desvio'&&marcado('outra')==='Sim',inclusao:a==='inclusao'};document.querySelectorAll('[data-p]').forEach(e=>e.classList.toggle('hidden',!v[e.dataset.p]));$('lOm').textContent=a==='inclusao'?'Número da OM a incluir':'Número da OM'}
+$('f').onchange=e=>{ajustar();if(e.target.name==='acao'){$('eForm').textContent='';$('om').scrollIntoView({block:'center',behavior:'smooth'})}};
+const relogio=()=>{$('hora').textContent=hhmm(new Date())};relogio();setInterval(relogio,1000);
+
+// localização: lê o GPS por até 15 s e fica com a leitura mais precisa; se não der, a pessoa seleciona o local
+const VALIDADE=15*60000,localValido=()=>local&&Date.now()-local.em<VALIDADE;
+function situacao(txt,cl,info){$('locSit').textContent=txt;$('locSit').className='sit '+(cl||'');$('locInfo').textContent=info||''}
+function abrirManual(){$('manual').classList.remove('hidden');$('abrirManual').classList.add('hidden')}
+function ajudaPermissao(){return /iPhone|iPad/.test(navigator.userAgent)?'No iPhone, abra Ajustes > Privacidade e Segurança > Serviços de Localização > Safari e escolha Durante o Uso.':'No Chrome, toque no ícone ao lado do endereço, abra Permissões e libere a Localização.'}
+function capturar(){
+ pararGps();let eu=++lendo,melhor=null,vigia=null,prazo=null,segunda=false,vencido=false;const geo=navigator.geolocation;
+ const parar=()=>{if(vigia!==null)geo.clearWatch(vigia);clearTimeout(prazo);vigia=null;$('gps').disabled=false;$('gpsTxt').textContent=local?'Capturar de novo':'Capturar localização'};
+ const fim=()=>{if(eu!==lendo)return;lendo++;parar()};
+ const falhou=m=>{if(eu!==lendo)return;if(localValido())situacao('Capturada','ok',`Não deu para atualizar. Vale a leitura das ${hhmm(new Date(local.em))}.`);else{local=null;situacao('Não capturada','ruim',m+' Selecione o local abaixo para continuar.');abrirManual()}fim()};
+ const recebeu=p=>{if(eu!==lendo)return;let c=p.coords;if(melhor&&c.accuracy>=melhor.prec)return;
+  local=melhor={lat:c.latitude,lng:c.longitude,prec:Math.round(c.accuracy),em:Date.now()};
+  situacao('Capturada','ok',`${local.lat.toFixed(5)}, ${local.lng.toFixed(5)} · precisão de ${local.prec} m`+(local.prec>100?'. Precisão baixa: em local aberto, toque em Capturar de novo.':''));
+  $('manual').classList.add('hidden');$('abrirManual').classList.remove('hidden');if(local.prec<=15||segunda||vencido)fim()};
+ const erro=e=>{if(eu!==lendo)return;if(melhor){if(e.code===1||vencido)fim();return}if(e.code===1)return falhou('A localização não foi autorizada. '+ajudaPermissao());
+  if(segunda)return falhou('O celular não encontrou a localização. Confira se o GPS está ligado.');
+  // sem satélite (galpão, área coberta): tenta pela rede do celular
+  segunda=true;if(vigia!==null)geo.clearWatch(vigia);vigia=null;geo.getCurrentPosition(recebeu,erro,{enableHighAccuracy:false,timeout:15000,maximumAge:60000})};
+ pararGps=()=>{if(eu===lendo)fim()};
+ if(!geo||!isSecureContext||document.featurePolicy?.allowsFeature?.('geolocation')===false)return falhou('Este link não libera o GPS. Abra o app pelo link oficial, que começa com https.');
+ $('gps').disabled=true;$('gpsTxt').textContent='Lendo o GPS…';situacao('Lendo…','','Aguarde alguns segundos. Em local aberto fica mais preciso.');
+ vigia=geo.watchPosition(recebeu,erro,{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+ prazo=setTimeout(()=>{vencido=true;if(melhor)fim()},15000)}
+$('gps').onclick=capturar;
+// quem já autorizou não precisa tocar no botão
+async function gpsAutomatico(){if(localValido())return;try{let p=await navigator.permissions.query({name:'geolocation'});if(p.state==='granted'&&!localValido()&&!$('tPrincipal').classList.contains('hidden'))capturar()}catch{}}
+$('abrirManual').onclick=()=>{abrirManual();$('locSel').focus()};
+$('locSel').onchange=()=>{let o=$('locSel').value==='outro';$('locTxt').classList.toggle('hidden',!o);if(o)$('locTxt').focus()};
+function localEscolhido(){if(localValido())return{gps:true,lat:local.lat.toFixed(6),lng:local.lng.toFixed(6),precisao:local.prec,local:'',txt:`${local.lat.toFixed(6)}, ${local.lng.toFixed(6)} (±${local.prec} m)\nhttps://maps.google.com/?q=${local.lat.toFixed(6)},${local.lng.toFixed(6)}`};
+ if($('manual').classList.contains('hidden'))return null;let v=$('locSel').value==='outro'?$('locTxt').value.trim():$('locSel').value;return v?{gps:false,lat:'',lng:'',precisao:'',local:v,txt:v}:null}
+
+// monta o registro e a mensagem com o horário do toque em Enviar
+function novoId(d){let L='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return diaLocal(d).replace(/-/g,'')+'-'+hhmm(d).replace(':','')+'-'+[...crypto.getRandomValues(new Uint8Array(5))].map(x=>L[x%32]).join('')}
+const limpar=s=>String(s??'').replace(/[\r\n\t]+/g,' ').replace(/\s+/g,' ').trim();
+function montar(){let a=marcado('acao'),om=$('om').value.replace(/\D/g,''),l=[],x={desvio:'',outra:'',omNova:'',motivo:''};if(!a)return['Escolha o que você deseja fazer.'];if(om.length<6)return['Digite o número da OM, só com números.','om'];
+ let loc=localEscolhido();if(!loc)return[local?'A localização tem mais de 15 minutos. Toque em Capturar de novo.':'Toque em Capturar localização ou selecione o local.','gps'];
+ if(a==='desvio'){let d=limpar($('descDesvio').value);if(!d)return['Descreva o desvio.','descDesvio'];let o=marcado('outra');if(!o)return['Informe se quer solicitar outra OM.'];let n=$('omNova').value.replace(/\D/g,'');if(o==='Sim'&&n&&n.length<6)return['Confira o número da nova OM.','omNova'];
+  Object.assign(x,{desvio:d,outra:o,omNova:o==='Sim'?n:''});l.push('Desvio: '+d,'Solicitar outra OM: '+o+(o==='Sim'?' ('+(n||'a definir pelo fiscal')+')':''))}
+ if(a==='inclusao'){let m=marcado('motivo');if(!m)return['Informe se a inclusão vem de um desvio ou de uma oportunidade.'];x.motivo=m;l.push('Proveniente de: '+m)}
+ let agora=new Date(),acao=OPCOES.find(x=>x[0]===a)[1];
+ return{acao,gps:loc.gps,reg:{id:novoId(agora),quando:agora.getTime(),acao:a,om,turma:perfil.turma,nome:perfil.nome,...x,lat:loc.lat,lng:loc.lng,precisao:loc.precisao,local:loc.local},texto:[`*CCM | ${acao}*`,'OM: '+om,'Turma: '+perfil.turma+' | '+perfil.nome,'Horário: '+dataHora(agora),...l,(loc.gps?'Localização (GPS): ':'Local informado: ')+loc.txt].join('\n')}}
+
+// envio à planilha: o registro entra numa fila no celular e só sai dela quando o CCM confirma
+async function mandar(reg){let c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
+ // text/plain evita a checagem extra do navegador que o Apps Script não responde
+ try{return await(await fetch(RECEBIMENTO,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(reg),signal:c.signal})).json()}finally{clearTimeout(t)}}
+function marcar(id,estado,erro){let x=envios.find(x=>x.id===id);if(x){x.estado=estado;x.erro=erro||'';gravar('envios',envios)}}
+let corrente=Promise.resolve(),enviando=false;
+function esvaziar(){if(!fila.length)return pintar();return corrente=corrente.then(async()=>{if(!RECEBIMENTO||!fila.length)return;enviando=true;pintar();
+ for(let reg of [...fila]){let r;try{r=await mandar(reg)}catch(e){console.warn(e);continue}
+  if(!r.ok&&!r.definitivo){console.warn(r.erro);continue}
+  marcar(reg.id,r.ok?'enviado':'recusado',r.erro);fila=fila.filter(x=>x.id!==reg.id);gravar('fila',fila);pintar()}
+ enviando=false}).then(pintar)}
+function pintar(){let n=fila.length,x=envios.find(x=>x.id===atual),preso=fila.some(x=>x.id===atual);
+ $('pend').classList.toggle('hidden',!n);$('pendTxt').textContent=!RECEBIMENTO?'App sem o link de recebimento. Os registros ficam só neste celular.':(n===1?'1 registro aguardando envio.':n+' registros aguardando envio.')+' Mantenha esta página aberta.';
+ $('pendBtn').disabled=enviando;$('pendBtn').textContent=enviando?'Enviando…':'Enviar agora';$('pendBtn').classList.toggle('hidden',!RECEBIMENTO);
+ if(x){let e=$('estado');e.className='passo'+(x.estado==='recusado'?' ruim':preso&&!enviando?' espera':'');
+  e.textContent=x.estado==='recusado'?'O CCM não aceitou este registro: '+x.erro+' Faça outro registro ou avise pelo WhatsApp.':!preso?'Registro recebido pelo CCM.':!RECEBIMENTO?'App sem o link de recebimento. O registro ficou guardado só neste celular.':enviando?'Enviando ao CCM…':'Ainda não enviado. O registro está guardado neste celular e vai sozinho quando a conexão voltar, com esta página aberta.'}
+ listar()}
+$('pendBtn').onclick=esvaziar;addEventListener('online',esvaziar);document.addEventListener('visibilitychange',()=>{if(!document.hidden)esvaziar()});setInterval(()=>{if(fila.length&&!enviando)esvaziar()},60000);
+
+const linkWhats=t=>'https://wa.me/?text='+encodeURIComponent(t);
+$('f').onsubmit=e=>{e.preventDefault();let m=montar();if(Array.isArray(m)){$('eForm').textContent=m[0];if(m[1])$(m[1]).focus();return}$('eForm').textContent='';
+ envios=envios.filter(x=>Date.now()-x.quando<3*864e5).slice(-40);envios.push({id:m.reg.id,estado:'pendente',acao:m.acao,om:m.reg.om,quando:m.reg.quando,texto:m.texto});gravar('envios',envios);fila.push(m.reg);gravar('fila',fila);atual=m.reg.id;mostrar(m.texto,m.gps);esvaziar();
+ $('f').reset();pararGps();local=null;situacao('Não capturada');$('manual').classList.add('hidden');$('abrirManual').classList.remove('hidden');$('locTxt').classList.add('hidden');$('gpsTxt').textContent='Capturar localização';ajustar()};
+function mostrar(t,gps){msg=t;$('previa').textContent=t;$('whats').href=linkWhats(t);$('dicaLocal').textContent=gps?'':'Sem GPS, o CCM recebe só o local informado. Para mandar o ponto exato, use o WhatsApp: toque no clipe e em Localização.';tela('tPronto');$('novo').focus({preventScroll:true})}
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('copiar').textContent='Copiada. Cole no grupo do CCM'}catch{$('copiar').textContent='Não deu para copiar. Use o WhatsApp'}setTimeout(()=>$('copiar').textContent='Copiar mensagem',4000)};
+$('novo').onclick=iniciar;
+function listar(){let hj=diaLocal(new Date()),l=envios.filter(x=>diaLocal(new Date(x.quando))===hj).reverse();$('blocoEnvios').classList.toggle('hidden',!l.length);
+ $('envios').innerHTML=l.map((x,i)=>`<li><b>${hhmm(new Date(x.quando))}</b><div>${esc(x.acao.replace(/^Reportar |^Solicitar /,''))}<small>OM ${esc(x.om)} · ${x.estado==='enviado'?'recebido':x.estado==='recusado'?'não aceito':'aguardando envio'}</small></div><a href="${esc(linkWhats(x.texto))}" target="_blank" rel="noopener">WhatsApp</a></li>`).join('')}
+iniciar();pintar();esvaziar();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
