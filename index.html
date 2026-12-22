@@ -61,7 +61,7 @@ input:not([type=radio]),select,textarea{width:100%;min-height:52px;padding:12px;
 {
 // ===== CONFIGURAÇÃO =====
 // Link do Apps Script, terminado em /exec
-const RECEBIMENTO='';
+const RECEBIMENTO='https://script.google.com/macros/s/AKfycby6bWVE5jKMpQOIYaKoHkxt0SP6OkeRJEeIhsCuISpExKyHr2NOW8BJ3P8rGLSa8JRIFg/exec';
 // ========================
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const OPCOES=[['chegada','Reportar chegada da equipe na frente de trabalho'],['inicio','Reportar início da atividade'],['desvio','Reportar desvio'],['conclusao_dia','Reportar conclusão da atividade prevista para o dia'],['inclusao','Solicitar inclusão de atividade'],['conclusao_total','Reportar conclusão da atividade completa']];
