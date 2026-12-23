@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Registro da equipe CCM</title>
-<meta name="claude:search" content="Formulário de celular para equipes de campo registrarem chegada, início, desvio, conclusão ou pedido de inclusão de uma OM. A pessoa escolhe a ação, digita o número da OM e o local, e a página envia o registro com horário e localização para a planilha do CCM. Tem uma área do CCM, protegida por senha, com o painel de acompanhamento. Visual verde e branco, botões grandes.">
+<meta name="claude:search" content="Formulário de celular para equipes de campo registrarem chegada (com a situação da PTS), desvio, conclusão ou pedido de inclusão de uma OM. A pessoa escolhe a ação, digita o número da OM e o local, e a página envia o registro com horário e localização para a planilha do CCM. Tem uma área do CCM, protegida por senha, com o painel de acompanhamento. Visual verde e branco, botões grandes.">
 <meta name="theme-color" content="#006b63">
 <style>
 :root{color-scheme:light;--g:#006b63;--tinta:#15383b;--suave:#4f6b69;--linha:#d3e1de;--fundo:#f5f8f7;--erro:#a3202f}
@@ -9,7 +9,7 @@
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #48bcb1;outline-offset:2px}.hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #appCampo header{background:var(--g);color:#fff;border-top:6px solid #e5b729}#appCampo header>div{max-width:560px;margin:auto;padding:12px 16px 16px}
-#appCampo header .linha{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}#appCampo header .acoes{display:flex;align-items:center;gap:14px}#appCampo header a.ccm{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:1px solid #ffffff99;border-radius:20px;padding:7px 12px}#appCampo header .linha button{background:none;border:0;color:#fff;text-decoration:underline;padding:10px 0;font-size:14px}
+#appCampo header .linha{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}#appCampo .perfil{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;background:#ffffff1f;border:1.5px solid #ffffff66;border-radius:14px;padding:10px 12px;color:#fff;text-align:left;font:inherit;cursor:pointer}#appCampo .perfil .av{width:42px;height:42px;border-radius:50%;background:#e5b729;color:#15383b;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none}#appCampo .perfil .pt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}#appCampo .perfil b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#appCampo .perfil small{font-size:13px;color:#d6efe9}#appCampo .perfil .tr{display:flex;align-items:center;gap:6px;background:#fff;color:#006b63;font-weight:700;font-size:14px;border-radius:20px;padding:9px 12px;flex:none;white-space:nowrap}#appCampo .req{font-size:13px;font-weight:700;margin-left:6px;color:#4f6b69}#appCampo .req.obr{color:#a3202f}#appCampo header .acoes{display:flex;align-items:center;gap:14px}#appCampo header a.ccm{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:1px solid #ffffff99;border-radius:20px;padding:7px 12px}#appCampo header .linha button{background:none;border:0;color:#fff;text-decoration:underline;padding:10px 0;font-size:14px}
 #appCampo h1{font-size:24px;line-height:1.2;margin:6px 0 0}#appCampo main{max-width:560px;margin:auto;padding:4px 16px 48px}#appCampo h2{font-size:18px;margin:24px 0 10px}
 #appCampo form{display:grid;gap:20px;margin-top:18px}#appCampo label.t,#appCampo legend{display:block;font-weight:700;margin-bottom:7px;padding:0}#appCampo fieldset{border:0;margin:0;padding:0}
 #appCampo input:not([type=radio]),#appCampo select,#appCampo textarea{width:100%;min-height:52px;padding:12px;border:1.5px solid #9db8b4;border-radius:10px;background:#fff;font-size:17px}#appCampo textarea{min-height:110px;resize:vertical}
@@ -18,7 +18,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .link{background:none;border:0;color:var(--g);font-weight:700;text-decoration:underline;padding:10px 0;text-align:left}
 </style></head><body>
 <div id="appCampo">
-<header><div><div class="linha"><span id="quem">Centro de Monitoramento</span><span class="acoes"><button type="button" id="trocar" class="hidden">Trocar</button><a href="#ccm" class="ccm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Acesso CCM</a></span></div><h1 id="titulo">Registro da equipe</h1></div></header>
+<header><div><div class="linha"><span id="quem">Centro de Monitoramento</span><span class="acoes"><a href="#ccm" class="ccm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Acesso CCM</a></span></div><h1 id="titulo">Registro da equipe</h1><button type="button" id="trocar" class="perfil hidden"><span class="av" id="pIni" aria-hidden="true"></span><span class="pt"><b id="pNome"></b><small id="pTurma"></small></span><span class="tr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Trocar perfil</span></button></div></header>
 <main>
 
 <style>
@@ -30,18 +30,20 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .escolhas{display:grid;gap:8px}.escolhas.lado{grid-template-columns:1fr 1fr}.escolhas label{display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid #bcd0cc;border-radius:10px;padding:11px 12px;min-height:52px;line-height:1.25}.escolhas label:has(:checked){border-color:var(--g);background:#e7f5f1;font-weight:700}
 </style>
 <section id="tPrincipal" class="hidden"><div id="pend" class="passo espera hidden" style="margin-top:18px"><span id="pendTxt" role="status"></span><button type="button" class="link" id="pendBtn">Enviar agora</button></div><form id="f" novalidate>
- <div class="cartao"><div class="cab"><b>Localização</b><span id="locSit" class="sit">Não capturada</span></div>
-  <button type="button" class="btn" id="gps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="gpsTxt">Capturar localização</span></button>
-  <p class="ajuda" id="locInfo" role="status"></p>
-  <button type="button" class="link" id="abrirManual">Não deu? Selecionar o local</button>
-  <div id="manual" class="hidden" style="display:grid;gap:10px"><label class="t" for="locSel" style="margin:0">Onde a equipe está?</label><select id="locSel"><option value="">Selecione…</option><option>Ferrovia</option><option>Porto</option><option>Pelotização</option><option>Matricial</option><option value="outro">Outro local (descrever)</option></select><input id="locTxt" class="hidden" maxlength="80" placeholder="Descreva o local" aria-label="Descreva o local"></div>
- </div>
  <fieldset><legend>O que você deseja fazer?</legend><div class="opcoes" id="opcoes"></div></fieldset>
  <div data-p="om"><label class="t" for="om" id="lOm">Número da OM</label><input id="om" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Digite o número"></div>
  <div data-p="desvio"><label class="t" for="descDesvio">Descreva o desvio</label><textarea id="descDesvio" maxlength="400" placeholder="O que aconteceu e o que está impedindo a atividade"></textarea></div>
  <fieldset data-p="desvio"><legend>Solicitar inclusão de outra OM?</legend><div class="escolhas lado"><label><input type="radio" name="outra" id="outraSim" value="Sim">Sim</label><label><input type="radio" name="outra" id="outraNao" value="Não">Não</label></div></fieldset>
  <div data-p="outra"><label class="t" for="omNova">Número da nova OM</label><input id="omNova" inputmode="numeric" maxlength="14" autocomplete="off"><p class="ajuda">Se o fiscal ainda vai definir a OM, deixe em branco.</p></div>
  <fieldset data-p="inclusao"><legend>A inclusão é proveniente de:</legend><div class="escolhas"><label><input type="radio" name="motivo" id="motDesvio" value="Desvio na atividade programada">Desvio na atividade programada</label><label><input type="radio" name="motivo" id="motOport" value="Atividade concluída antes do previsto (oportunidade)">Atividade concluída antes do previsto (oportunidade)</label></div></fieldset>
+ <fieldset data-p="chegada"><legend>Situação da PTS na chegada</legend><div class="escolhas"><label><input type="radio" name="ptsSit" id="ptsSem" value="Sem emitente de PTS">Sem emitente de PTS</label><label><input type="radio" name="ptsSit" id="ptsAguard" value="Aguardando emitente de PTS">Aguardando emitente de PTS</label></div></fieldset>
+ <fieldset data-p="chegada"><legend>Precisa de cadeia de ajuda para iniciar a atividade?</legend><div class="escolhas lado"><label><input type="radio" name="ajuda" id="ajudaSim" value="Sim">Sim</label><label><input type="radio" name="ajuda" id="ajudaNao" value="Não">Não</label></div></fieldset>
+ <div class="cartao" data-p="om"><div class="cab"><b>Localização<span class="req" id="locReq"></span></b><span id="locSit" class="sit">Não capturada</span></div>
+  <button type="button" class="btn" id="gps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="gpsTxt">Capturar localização</span></button>
+  <p class="ajuda" id="locInfo" role="status"></p>
+  <button type="button" class="link" id="abrirManual">Não deu? Selecionar o local</button>
+  <div id="manual" class="hidden" style="display:grid;gap:10px"><label class="t" for="locSel" style="margin:0">Onde a equipe está?</label><select id="locSel"><option value="">Selecione…</option><option>Ferrovia</option><option>Porto</option><option>Pelotização</option><option>Matricial</option><option value="outro">Outro local (descrever)</option></select><input id="locTxt" class="hidden" maxlength="80" placeholder="Descreva o local" aria-label="Descreva o local"></div>
+ </div>
  <div data-p="om" class="cartao hora"><span>Horário do registro</span><b id="hora"></b></div>
  <p class="erro" id="eForm" role="alert"></p>
  <div data-p="om"><button class="btn" id="enviar">Enviar ao CCM</button></div>
@@ -56,7 +58,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
  <a class="btn alt" id="whats" href="#" target="_blank" rel="noopener">Avisar também pelo WhatsApp</a><button type="button" class="btn alt" id="copiar">Copiar mensagem</button>
  <p class="ajuda" id="dicaLocal"></p><pre class="msg" id="previa"></pre></div></section>
 
-<section id="tPerfil" class="hidden"><form id="fPerfil" novalidate><div><label class="t" for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="60"></div><div><label class="t" for="turma">Sua turma</label><input id="turma" list="turmas" autocapitalize="characters" maxlength="12" placeholder="Ex.: TMCI01"><datalist id="turmas"></datalist></div><p class="erro" id="ePerfil" role="alert"></p><button class="btn">Continuar</button><p class="ajuda">Seu nome e sua turma ficam guardados só neste celular.</p></form></section>
+<section id="tPerfil" class="hidden"><form id="fPerfil" novalidate><div><label class="t" for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="60"></div><div><label class="t" for="turma">Centro de trabalho</label><select id="turma"><option value="">Selecione…</option></select></div><p class="erro" id="ePerfil" role="alert"></p><button class="btn">Continuar</button><p class="ajuda">Seu nome e seu centro de trabalho ficam guardados só neste celular.</p></form></section>
 </main>
 </div>
 <style>
@@ -109,6 +111,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .c-mini .s{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 3px 3px;font-weight:700}
 .c-mini .o{display:block;color:#55716d;padding:0 3px 6px}
 .c-mini .m{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:0 3px 6px;font-weight:700}
+.c-alerta{background:#b3132b;color:#fff;border-radius:12px;padding:16px 20px;display:grid;gap:10px;animation:grita 1s ease-in-out infinite alternate}@keyframes grita{from{box-shadow:0 0 0 0 #f4a9b4}to{box-shadow:0 0 0 9px #f4a9b4}}.c-alerta h2{margin:0;font-size:22px;display:flex;align-items:center;gap:10px}.c-alerta .it{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:#ffffff1f;border-radius:8px;padding:10px 12px;font-size:15px}.c-alerta .it b{font-size:17px}.c-alerta .it button{margin-left:auto;background:#fff;color:#b3132b;border:0;border-radius:7px;padding:9px 14px;font-weight:800;cursor:pointer}.c-mini.ajuda{border:3px solid #b3132b}.c-mini .aj,.c-feed .aj{display:block;margin:6px 5px;background:#b3132b;color:#fff;border-radius:4px;padding:4px;font-weight:800}.c-feed .aj{display:inline-block;margin:6px 6px 0 0;padding:5px 8px;font-size:12.5px}.c-modalerta{margin:12px 0 0;background:#b3132b;color:#fff;border-radius:10px;padding:12px 16px;font-weight:700}
+.c-mini .sp,.c-feed .sp{display:block;margin:0 5px 6px;background:#fdf0d2;color:#6b4a00;border-radius:4px;padding:4px;font-weight:700}.c-feed .sp{margin:6px 0 0;padding:5px 8px;font-size:12.5px;display:inline-block}
 .c-mini .dv{display:block;margin:0 5px 6px;background:#fce5e8;color:#8e2433;border-radius:4px;padding:4px;font-weight:700}
 .c-red{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#e63247;color:#fff;font-size:9px;font-weight:800}
 .c-inc{color:#00a76c}
@@ -185,6 +189,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
    <a class="cb soft" id="cCsv" href="#" download="ccm.csv">Exportar CSV</a>
    <input id="cArquivo" type="file" accept=".xlsx,.csv" class="hidden">
   </div>
+  <section class="c-alerta hidden" id="cAlerta" role="alert"></section>
   <p class="c-aviso hidden" id="cAviso" role="status"></p>
   <section class="c-kpis" id="cKpis"></section>
   <div class="c-duo">
@@ -223,13 +228,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 <script>
 // ===== CONFIGURAÇÃO =====
 // Link do Apps Script, terminado em /exec
-const RECEBIMENTO='https://script.google.com/macros/s/AKfycbz-B5mdLQbdpWhCosk63fGBMPyv2hrX4cTqnoF95ih2DBqMCBMF7LbGS16JDw8ahLHf/exec';
+const RECEBIMENTO='https://script.google.com/macros/s/AKfycbz8oMTYmv1IYglCvz5ST_RDiaDqSxr--4rdmOWHTxOT6IjymB1-qV9ErklS-Vb9Xd1Nkw/exec';
 // ========================
 </script>
 <script>
 {
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const OPCOES=[['chegada','Reportar chegada da equipe na frente de trabalho'],['inicio','Reportar início da atividade'],['desvio','Reportar desvio'],['conclusao_dia','Reportar conclusão da atividade prevista para o dia'],['inclusao','Solicitar inclusão de atividade'],['conclusao_total','Reportar conclusão da atividade completa']];
+const OPCOES=[['chegada','Reportar chegada da equipe na frente de trabalho'],['desvio','Reportar desvio'],['conclusao_dia','Reportar conclusão da atividade prevista para o dia'],['inclusao','Solicitar inclusão de atividade'],['conclusao_total','Reportar conclusão da atividade completa']];
 const TURMAS=['TMCI','TMEL','TMHI','TMAL'].flatMap(p=>[1,2,3].map(n=>p+'0'+n));
 const mem={},ler=(k,p)=>{try{let v=localStorage.getItem('ccm_equipe_'+k);return v===null?(mem[k]??p):JSON.parse(v)}catch{return mem[k]??p}},gravar=(k,v)=>{mem[k]=v;try{localStorage.setItem('ccm_equipe_'+k,JSON.stringify(v))}catch{}};
 let perfil=ler('perfil',null),envios=ler('envios',[]),fila=ler('fila',[]),local=null,lendo=0,pararGps=()=>{},atual=null,msg='';
@@ -237,14 +242,14 @@ const FUSO={timeZone:'America/Sao_Paulo'},hhmm=d=>d.toLocaleTimeString('pt-BR',{
 const dataHora=d=>d.toLocaleDateString('pt-BR',FUSO)+' '+hhmm(d);
 const marcado=n=>document.querySelector(`[name=${n}]:checked`)?.value||'';
 
-function tela(id){for(let t of ['tPerfil','tPrincipal','tPronto'])$(t).classList.toggle('hidden',t!==id);$('trocar').classList.toggle('hidden',id!=='tPrincipal');$('quem').textContent=perfil&&id!=='tPerfil'?perfil.nome+' | '+perfil.turma:'Centro de Monitoramento';$('titulo').textContent=id==='tPerfil'?'Identifique-se':id==='tPronto'?'Registro feito':'Registro da equipe';scrollTo(0,0)}
+function tela(id){for(let t of ['tPerfil','tPrincipal','tPronto'])$(t).classList.toggle('hidden',t!==id);$('trocar').classList.toggle('hidden',id!=='tPrincipal');if(perfil){$('pNome').textContent=perfil.nome;$('pTurma').textContent='Centro de trabalho '+perfil.turma;$('pIni').textContent=perfil.nome.split(' ').filter(Boolean).map(p=>p[0]).slice(0,2).join('').toUpperCase()}$('titulo').textContent=id==='tPerfil'?'Identifique-se':id==='tPronto'?'Registro feito':'Registro da equipe';scrollTo(0,0)}
 function iniciar(){if(!perfil)return tela('tPerfil');tela('tPrincipal');ajustar();listar();gpsAutomatico()}
-$('turmas').innerHTML=TURMAS.map(t=>`<option value="${t}">`).join('');
-$('fPerfil').onsubmit=e=>{e.preventDefault();let n=$('nome').value.trim().replace(/\s+/g,' '),t=$('turma').value.trim().toUpperCase().replace(/\s/g,'');if(!n||!t){$('ePerfil').textContent='Preencha seu nome e sua turma.';return}$('ePerfil').textContent='';perfil={nome:n,turma:t};gravar('perfil',perfil);iniciar()};
-$('trocar').onclick=()=>{$('nome').value=perfil?.nome||'';$('turma').value=perfil?.turma||'';tela('tPerfil')};
+$('turma').insertAdjacentHTML('beforeend',[['Civil','TMCI'],['Elétrica','TMEL'],['Hidráulica','TMHI'],['Alpinismo','TMAL']].map(([d,p])=>`<optgroup label="${d}">${TURMAS.filter(t=>t.startsWith(p)).map(t=>`<option>${t}</option>`).join('')}</optgroup>`).join(''));
+$('fPerfil').onsubmit=e=>{e.preventDefault();let n=$('nome').value.trim().replace(/\s+/g,' '),t=$('turma').value.trim().toUpperCase().replace(/\s/g,'');if(!n||!t){$('ePerfil').textContent='Preencha seu nome e escolha o centro de trabalho.';return}$('ePerfil').textContent='';perfil={nome:n,turma:t};gravar('perfil',perfil);iniciar()};
+$('trocar').onclick=()=>{$('nome').value=perfil?.nome||'';$('turma').value=TURMAS.includes(perfil?.turma)?perfil.turma:'';tela('tPerfil')};
 
 $('opcoes').innerHTML=OPCOES.map(([v,n])=>`<label><input type="radio" name="acao" id="op-${v}" value="${v}">${n}</label>`).join('');
-function ajustar(){let a=marcado('acao'),v={om:!!a,desvio:a==='desvio',outra:a==='desvio'&&marcado('outra')==='Sim',inclusao:a==='inclusao'};document.querySelectorAll('[data-p]').forEach(e=>e.classList.toggle('hidden',!v[e.dataset.p]));$('lOm').textContent=a==='inclusao'?'Número da OM a incluir':'Número da OM'}
+function ajustar(){let a=marcado('acao'),v={om:!!a,desvio:a==='desvio',outra:a==='desvio'&&marcado('outra')==='Sim',inclusao:a==='inclusao',chegada:a==='chegada'};document.querySelectorAll('[data-p]').forEach(e=>e.classList.toggle('hidden',!v[e.dataset.p]));$('lOm').textContent=a==='inclusao'?'Número da OM a incluir':'Número da OM';$('locReq').textContent=a==='chegada'?'(obrigatória)':'(opcional)';$('locReq').classList.toggle('obr',a==='chegada')}
 $('f').onchange=e=>{ajustar();if(e.target.name==='acao'){$('eForm').textContent='';$('om').scrollIntoView({block:'center',behavior:'smooth'})}};
 const relogio=()=>{$('hora').textContent=hhmm(new Date())};relogio();setInterval(relogio,1000);
 
@@ -282,13 +287,14 @@ function localEscolhido(){if(localValido())return{gps:true,lat:local.lat.toFixed
 // monta o registro e a mensagem com o horário do toque em Enviar
 function novoId(d){let L='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return diaLocal(d).replace(/-/g,'')+'-'+hhmm(d).replace(':','')+'-'+[...crypto.getRandomValues(new Uint8Array(5))].map(x=>L[x%32]).join('')}
 const limpar=s=>String(s??'').replace(/[\r\n\t]+/g,' ').replace(/\s+/g,' ').trim();
-function montar(){let a=marcado('acao'),om=$('om').value.replace(/\D/g,''),l=[],x={desvio:'',outra:'',omNova:'',motivo:''};if(!a)return['Escolha o que você deseja fazer.'];if(om.length<6)return['Digite o número da OM, só com números.','om'];
- let loc=localEscolhido();if(!loc)return[local?'A localização tem mais de 15 minutos. Toque em Capturar de novo.':'Toque em Capturar localização ou selecione o local.','gps'];
+function montar(){let a=marcado('acao'),om=$('om').value.replace(/\D/g,''),l=[],x={desvio:'',outra:'',omNova:'',motivo:'',situacao:'',ajuda:''};if(!a)return['Escolha o que você deseja fazer.'];if(om.length<6)return['Digite o número da OM, só com números.','om'];
+ let loc=localEscolhido();
+ if(a==='chegada'){let sp=marcado('ptsSit');if(!sp)return['Informe a situação da PTS na chegada.','ptsSem'];let aj=marcado('ajuda');if(!aj)return['Informe se precisa de cadeia de ajuda para iniciar a atividade.','ajudaSim'];if(!loc)return[local?'A localização tem mais de 15 minutos. Toque em Capturar de novo.':'Na chegada, a localização é obrigatória. Toque em Capturar localização ou selecione o local.','gps'];x.situacao=sp;x.ajuda=aj;l.push('Situação da PTS: '+sp,'Precisa de cadeia de ajuda: '+aj)}
  if(a==='desvio'){let d=limpar($('descDesvio').value);if(!d)return['Descreva o desvio.','descDesvio'];let o=marcado('outra');if(!o)return['Informe se quer solicitar outra OM.'];let n=$('omNova').value.replace(/\D/g,'');if(o==='Sim'&&n&&n.length<6)return['Confira o número da nova OM.','omNova'];
   Object.assign(x,{desvio:d,outra:o,omNova:o==='Sim'?n:''});l.push('Desvio: '+d,'Solicitar outra OM: '+o+(o==='Sim'?' ('+(n||'a definir pelo fiscal')+')':''))}
  if(a==='inclusao'){let m=marcado('motivo');if(!m)return['Informe se a inclusão vem de um desvio ou de uma oportunidade.'];x.motivo=m;l.push('Proveniente de: '+m)}
  let agora=new Date(),acao=OPCOES.find(x=>x[0]===a)[1];
- return{acao,gps:loc.gps,reg:{id:novoId(agora),quando:agora.getTime(),acao:a,om,turma:perfil.turma,nome:perfil.nome,...x,lat:loc.lat,lng:loc.lng,precisao:loc.precisao,local:loc.local},texto:[`*CCM | ${acao}*`,'OM: '+om,'Turma: '+perfil.turma+' | '+perfil.nome,'Horário: '+dataHora(agora),...l,(loc.gps?'Localização (GPS): ':'Local informado: ')+loc.txt].join('\n')}}
+ return{acao,gps:loc?loc.gps:null,reg:{id:novoId(agora),quando:agora.getTime(),acao:a,om,turma:perfil.turma,nome:perfil.nome,...x,lat:loc?loc.lat:'',lng:loc?loc.lng:'',precisao:loc?loc.precisao:'',local:loc?loc.local:''},texto:[`*CCM | ${acao}*`,'OM: '+om,'Turma: '+perfil.turma+' | '+perfil.nome,'Horário: '+dataHora(agora),...l,...(loc?[(loc.gps?'Localização (GPS): ':'Local informado: ')+loc.txt]:[])].join('\n')}}
 
 // envio à planilha: o registro entra numa fila no celular e só sai dela quando o CCM confirma
 async function mandar(reg){let c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
@@ -311,9 +317,9 @@ $('pendBtn').onclick=esvaziar;addEventListener('online',esvaziar);document.addEv
 
 const linkWhats=t=>'https://wa.me/?text='+encodeURIComponent(t);
 $('f').onsubmit=e=>{e.preventDefault();let m=montar();if(Array.isArray(m)){$('eForm').textContent=m[0];if(m[1])$(m[1]).focus();return}$('eForm').textContent='';
- envios=envios.filter(x=>Date.now()-x.quando<3*864e5).slice(-40);envios.push({id:m.reg.id,estado:'pendente',acao:m.acao,om:m.reg.om,quando:m.reg.quando,texto:m.texto});gravar('envios',envios);fila.push(m.reg);gravar('fila',fila);atual=m.reg.id;mostrar(m.texto,m.gps);esvaziar();
+ envios=envios.filter(x=>Date.now()-x.quando<3*864e5).slice(-40);envios.push({id:m.reg.id,estado:'pendente',acao:m.acao,om:m.reg.om,quando:m.reg.quando,texto:m.texto});gravar('envios',envios);fila.push(m.reg);gravar('fila',fila);atual=m.reg.id;mostrar(m.texto,m.gps);if(m.reg.ajuda==='Sim')$('dicaLocal').textContent='Pedido de cadeia de ajuda enviado ao CCM. Aguarde o contato.';esvaziar();
  $('f').reset();pararGps();local=null;situacao('Não capturada');$('manual').classList.add('hidden');$('abrirManual').classList.remove('hidden');$('locTxt').classList.add('hidden');$('gpsTxt').textContent='Capturar localização';ajustar()};
-function mostrar(t,gps){msg=t;$('previa').textContent=t;$('whats').href=linkWhats(t);$('dicaLocal').textContent=gps?'':'Sem GPS, o CCM recebe só o local informado. Para mandar o ponto exato, use o WhatsApp: toque no clipe e em Localização.';tela('tPronto');$('novo').focus({preventScroll:true})}
+function mostrar(t,gps){msg=t;$('previa').textContent=t;$('whats').href=linkWhats(t);$('dicaLocal').textContent=gps!==false?'':'Sem GPS, o CCM recebe só o local informado. Para mandar o ponto exato, use o WhatsApp: toque no clipe e em Localização.';tela('tPronto');$('novo').focus({preventScroll:true})}
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('copiar').textContent='Copiada. Cole no grupo do CCM'}catch{$('copiar').textContent='Não deu para copiar. Use o WhatsApp'}setTimeout(()=>$('copiar').textContent='Copiar mensagem',4000)};
 $('novo').onclick=iniciar;
 function listar(){let hj=diaLocal(new Date()),l=envios.filter(x=>diaLocal(new Date(x.quando))===hj).reverse();$('blocoEnvios').classList.toggle('hidden',!l.length);
@@ -405,7 +411,7 @@ function montar(){let m=new Map();
  cs.oms=[...m.values()].map(o=>{o.eventos.sort((a,b)=>Math.floor(a.quando/60000)-Math.floor(b.quando/60000)||a.ord-b.ord);let r=[...o.eventos].reverse();
   o.status=r.find(e=>e.status)?.status||STATUSES[0];o.ultimo=r[0]||null;o.gps=r.find(temGps)||null;
   o.localInf=r.find(e=>e.local)?.local||'';o.concluida=o.eventos.some(e=>e.acao==='conclusao_total');
-  o.desvio=r.find(e=>e.acao==='desvio')||null;return o}).sort((a,b)=>a.turma.localeCompare(b.turma)||a.om.localeCompare(b.om))}
+  o.desvio=r.find(e=>e.acao==='desvio')||null;let pa=r.find(e=>e.fonte==='app'&&e.acao==='chegada'&&e.ajuda==='Sim');o.ajuda=pa&&!o.eventos.some(e=>e.fonte==='ccm'&&e.ord>pa.quando)?pa:null;let st=r.find(e=>e.status);o.sitPts=st&&st.acao==='chegada'&&st.situacao?st.situacao:'';return o}).sort((a,b)=>a.turma.localeCompare(b.turma)||a.om.localeCompare(b.om))}
 function filtradas(){let q=$('cBusca').value.trim().toLowerCase(),p=$('cProc').value,t=$('cTurma').value;
  return cs.oms.filter(o=>(!p||o.processo===p)&&(!t||o.turma===t)&&(!q||[o.om,o.local,o.descricao,o.area].join(' ').toLowerCase().includes(q)))}
 const idx=s=>STATUSES.indexOf(s);
@@ -414,16 +420,25 @@ const idx=s=>STATUSES.indexOf(s);
 function render(){let [a,m,d]=cs.dia.split('-');$('cDiaTxt').textContent=`${d}/${m}/${a}`;
  let atual=$('cTurma').value,ts=[...new Set(cs.oms.filter(o=>!$('cProc').value||o.processo===$('cProc').value).map(o=>o.turma).filter(Boolean))].sort();
  $('cTurma').innerHTML='<option value="">Todas</option>'+ts.map(t=>`<option>${esc(t)}</option>`).join('');$('cTurma').value=ts.includes(atual)?atual:'';
- let f=filtradas();kpis(f);disciplinas(f);feed();tabela(f);
+ let f=filtradas();alerta();kpis(f);disciplinas(f);feed();tabela(f);
  if(!$('cModalOm').classList.contains('hidden')&&cs.sel)linhaTempo();
  aviso(!cs.prog.length&&cs.dia===hoje()?'Nenhuma OM programada para hoje. Use “Importar base SAP” para carregar a programação.':'')}
+let avisados=new Set(),avisadosDia='';
+const desde=ms=>{let m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'};
+function bip(){try{let c=new(window.AudioContext||window.webkitAudioContext)(),t=c.currentTime;[0,0.35,0.7].forEach(d=>{let o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=880;g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(0.2,t+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.25);o.connect(g).connect(c.destination);o.start(t+d);o.stop(t+d+0.3)});setTimeout(()=>c.close(),1500)}catch{}}
+function alerta(){let l=cs.oms.filter(o=>o.ajuda).sort((a,b)=>a.ajuda.quando-b.ajuda.quando),el=$('cAlerta');el.classList.toggle('hidden',!l.length);
+ el.innerHTML=l.length?`<h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>${l.length===1?'1 equipe precisa':l.length+' equipes precisam'} de cadeia de ajuda para iniciar a atividade</h2>`
+  +l.map(o=>`<div class="it"><b>OM ${esc(o.om)}</b><span>${esc(o.ajuda.turma)} · ${esc(o.ajuda.nome)}</span><span>${esc(o.ajuda.situacao||'')}</span><span>pedido às ${esc(o.ajuda.hora)} · há ${desde(o.ajuda.quando)}</span><button type="button" data-om="${esc(o.om)}">Abrir e tratar</button></div>`).join('')
+  +'<p style="margin:0;font-size:13px;color:#ffe3e7">Entre em contato com a equipe. O alerta sai quando o CCM registra uma etapa nessa OM.</p>':'';
+ if(ativo())document.title=(l.length?`(${l.length}) Cadeia de ajuda · `:'')+'CCM | Monitoramento';
+ let ids=new Set(l.map(o=>o.om+'|'+o.ajuda.quando));if(cs.em&&avisadosDia===cs.dia&&[...ids].some(k=>!avisados.has(k)))bip();if(cs.em){avisados=ids;avisadosDia=cs.dia}}
 function kpis(f){let n=s=>f.filter(o=>s.includes(idx(o.status))).length;
- $('cKpis').innerHTML=[['Previstas',f.filter(o=>!o.incluida).length,'#003e40'],['Equipe no local / em execução',n([1,2]),'#174f9d'],['Desvios',n([5]),'#c4283a'],['Interrupção / pausa',n([3,4]),'#8a4b00'],['Executadas',n([6,7]),'#007a30'],['Incluídas no dia',f.filter(o=>o.incluida).length,'#003e40']]
+ $('cKpis').innerHTML=[['Cadeia de ajuda pendente',f.filter(o=>o.ajuda).length,'#b3132b'],['Previstas',f.filter(o=>!o.incluida).length,'#003e40'],['Equipe no local / em execução',n([1,2]),'#174f9d'],['Sem ou aguardando emitente de PTS',f.filter(o=>o.sitPts).length,'#8a4b00'],['Desvios',n([5]),'#c4283a'],['Interrupção / pausa',n([3,4]),'#8a4b00'],['Executadas',n([6,7]),'#007a30'],['Incluídas no dia',f.filter(o=>o.incluida).length,'#003e40']]
   .map(([t,v,c])=>`<div><small>${t}</small><b style="color:${c}">${v}</b></div>`).join('')}
 function mini(o){let u=o.ultimo,marc=[o.vermelha?'<span class="c-red" title="OM vermelha">OM</span>':'',o.incluida?'<span class="c-inc" title="Incluída no dia">▲</span>':'',
  ...String(o.rac||'').split(/[,;]+/).map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`),o.pts?'<span>⚠ PTS</span>':'',o.fora?'<span class="c-fora">Fora da programação</span>':''].filter(Boolean).join('');
- return `<button type="button" class="c-mini" data-om="${esc(o.om)}"><span class="h">${esc(o.om)}</span><span class="s">${dot(o.status)}${esc(CURTO[o.status]||o.status)}${o.concluida?' · OM concluída':''}</span>
- <span class="o">${u?(u.fonte==='app'?'via app':'CCM')+' · '+esc(u.hora):'sem registro'}</span>${marc?`<span class="m">${marc}</span>`:''}${o.status==='Desvio'&&o.desvio?`<span class="dv">${esc(o.desvio.desvio.slice(0,70))}</span>`:''}</button>`}
+ return `<button type="button" class="c-mini${o.ajuda?' ajuda':''}" data-om="${esc(o.om)}"><span class="h">${esc(o.om)}</span>${o.ajuda?'<span class="aj">CADEIA DE AJUDA</span>':''}<span class="s">${dot(o.status)}${esc(CURTO[o.status]||o.status)}${o.concluida?' · OM concluída':''}</span>
+ <span class="o">${u?(u.fonte==='app'?'via app':'CCM')+' · '+esc(u.hora):'sem registro'}</span>${o.sitPts?`<span class="sp">${esc(o.sitPts)}</span>`:''}${marc?`<span class="m">${marc}</span>`:''}${o.status==='Desvio'&&o.desvio?`<span class="dv">${esc(o.desvio.desvio.slice(0,70))}</span>`:''}</button>`}
 function disciplinas(f){let p=$('cProc').value,t=$('cTurma').value,q=$('cBusca').value.trim();
  $('cDisc').innerHTML=DISC.map(([nome,pre])=>{if(p&&p!==nome)return '';let rr=f.filter(o=>o.processo===nome);
   let teams=[...new Set([1,2,3].map(n=>pre+'0'+n).concat(rr.map(o=>o.turma).filter(Boolean)))].sort();
@@ -435,10 +450,10 @@ function feed(){let lim=Date.now()-NOVO_MIN*60000,l=[...cs.regs].sort((a,b)=>b.q
  $('cNovos').textContent=novos+(novos===1?' nos últimos 15 min':' nos últimos 15 min');$('cNovos').classList.toggle('hidden',!novos);
  $('cFeed').innerHTML=l.slice(0,40).map(r=>{let st=MAPA[r.acao];return `<li class="${r.quando>lim?'novo':''}"><b>${esc(hora(r.quando))}</b><div style="min-width:0">
  <button type="button" class="t" data-om="${esc(r.om)}">${r.acao==='inclusao'?'<span class="c-inc">▲</span>':dot(st)}${esc(ACAO_TXT[r.acao]||'Registro')}</button>
- <div class="sub">OM ${esc(r.om)} · ${esc(r.turma)} · ${esc(r.nome)}</div>
+ <div class="sub">OM ${esc(r.om)} · ${esc(r.turma)} · ${esc(r.nome)}</div>${r.ajuda==='Sim'?'<span class="aj">Precisa de cadeia de ajuda</span>':''}${r.situacao?`<span class="sp">${esc(r.situacao)}</span>`:''}
  ${r.desvio?`<div class="dv">${esc(r.desvio)}${r.outra==='Sim'?' · Pediu outra OM: '+esc(r.omNova):''}</div>`:''}${r.motivo?`<div class="sub">${esc(r.motivo)}</div>`:''}
- ${temGps(r)?`<a href="${esc(linkMapa(r))}" target="_blank" rel="noopener">GPS ±${esc(r.precisao)} m · Abrir no mapa</a>`:`<div class="sub">Local informado: ${esc(r.local||'não informado')}</div>`}</div></li>`}).join('')||'<li><span></span><div class="sub">Nenhum registro do campo nesta data.</div></li>'}
-function legenda(){$('cLeg').innerHTML='<strong style="color:#004e4b">Legenda:</strong>'+STATUSES.map(s=>`<span>${dot(s)}${esc(s)}</span>`).join('')+'<span style="color:#b2c7c0">|</span><span><span class="c-red">OM</span> OM vermelha</span><span><b class="c-inc">▲</b> Incluída no dia</span><span>⚠ PTS</span><span style="color:#b2c7c0">|</span><span>via app = enviado pela equipe · CCM = lançado no painel</span>'}
+ ${temGps(r)?`<a href="${esc(linkMapa(r))}" target="_blank" rel="noopener">GPS ±${esc(r.precisao)} m · Abrir no mapa</a>`:r.local?`<div class="sub">Local informado: ${esc(r.local)}</div>`:'<div class="sub">Sem localização</div>'}</div></li>`}).join('')||'<li><span></span><div class="sub">Nenhum registro do campo nesta data.</div></li>'}
+function legenda(){$('cLeg').innerHTML='<strong style="color:#004e4b">Legenda:</strong>'+STATUSES.map(s=>`<span>${dot(s)}${esc(s)}</span>`).join('')+'<span style="color:#b2c7c0">|</span><span><span class="c-red">OM</span> OM vermelha</span><span><b class="c-inc">▲</b> Incluída no dia</span><span>⚠ PTS</span><span><span class="c-fora" style="background:#fdf0d2">Aguardando emitente</span> Situação da PTS na chegada</span><span><span class="c-fora" style="background:#b3132b;color:#fff">CADEIA DE AJUDA</span> Pedido pendente</span><span style="color:#b2c7c0">|</span><span>via app = enviado pela equipe · CCM = lançado no painel</span>'}
 function tabela(f){$('cCount').textContent=f.length+(f.length===1?' OM exibida':' OMs exibidas');
  $('cTbody').innerHTML=f.map(o=>{let u=o.ultimo;return `<tr><td><button type="button" class="clink" data-om="${esc(o.om)}">${esc(o.om)}</button></td><td>${esc(o.processo)}</td><td>${esc(o.turma||'—')}</td><td>${esc(o.local||o.localInf||'—')}<br><span style="color:#69807d">${esc(o.area)}</span></td><td>${esc(o.descricao||'—')}</td><td>${esc(o.rac||'—')}${o.pts?' · ⚠ PTS':''}</td><td>${o.vermelha?'<span class="c-red">OM</span>':'—'}</td><td>${o.incluida?'▲ Sim':'—'}${o.fora?'<br><span class="c-fora">Fora da programação</span>':''}</td><td><span class="st">${dot(o.status)}${esc(o.status)}</span></td><td>${u?esc(u.hora+' · '+u.titulo):'—'}</td><td>${u?(u.fonte==='app'?'App':'CCM'):'—'}</td><td><button type="button" class="cb soft" data-om="${esc(o.om)}" style="min-height:34px;padding:6px 10px">Abrir</button></td></tr>`}).join('')||'<tr><td colspan="12">Nenhuma OM corresponde aos filtros.</td></tr>'}
 $('cPainel').addEventListener('click',e=>{let b=e.target.closest('[data-om]');if(b)abrirOm(b.dataset.om)});
@@ -454,7 +469,7 @@ function abrirOm(om){let o=cs.oms.find(x=>x.om===om);if(!o)return;cs.sel=om;let 
   :`<p style="margin:0;color:#4f6b69">${o.localInf?'Sem GPS. Local informado pela equipe: <b>'+esc(o.localInf)+'</b>':'Nenhuma localização recebida para esta OM.'}</p>`;
  $('cOmBox').innerHTML=`<div class="c-mh"><div><h2 id="cOmTitulo">OM ${esc(o.om)}</h2><p>${esc(o.descricao||'Sem descrição')}${o.local?' · '+esc(o.local):''}</p>
  <p style="color:#4f6b69;font-size:13px">${esc(o.processo)} · ${esc(o.turma||'sem turma')}${o.prioridade?' · Prioridade '+esc(o.prioridade):''}${o.fimPrev?' · Fim previsto '+esc(o.fimPrev.split('-').reverse().join('/')):''}</p></div><button type="button" class="clink" data-fechar>Fechar</button></div>
- <span class="c-chip" id="cOmChip"></span>
+ <span class="c-chip" id="cOmChip"></span>${o.ajuda?`<p class="c-modalerta" role="alert">Cadeia de ajuda solicitada às ${esc(o.ajuda.hora)} por ${esc(o.ajuda.nome)} (${esc(o.ajuda.turma)}). Entre em contato com a equipe e registre a tratativa abaixo: o alerta sai do painel ao registrar uma etapa.</p>`:''}
  <div class="c-g2"><section class="c-card"><h3>Localização</h3>${mapa}</section>
  <section class="c-card"><h3>Dados da OM</h3><div class="c-kv">${dv?`<span>Último desvio</span><b style="color:#8e2433">${esc(dv.desvio)}</b><span>Pediu outra OM</span><b>${esc(dv.outra||'—')}${dv.outra==='Sim'?' · '+esc(dv.omNova):''}</b>`:''}
  <span>Coletor de custo</span><b>${esc(o.coletorCusto||'—')}</b><span>Área</span><b>${esc(o.area||'—')}</b><span>RAC / PTS</span><b>${esc(o.rac||'—')}${o.pts?' · PTS':''}</b><span>OM vermelha</span><b>${o.vermelha?'Sim':'Não'}</b>
@@ -471,7 +486,7 @@ function abrirOm(om){let o=cs.oms.find(x=>x.om===om);if(!o)return;cs.sel=om;let 
 function linhaTempo(){let o=cs.oms.find(x=>x.om===cs.sel);if(!o||!$('cOmLinha'))return;
  $('cOmChip').innerHTML=dot(o.status)+esc(o.status)+(o.ultimo?' desde '+esc([...o.eventos].reverse().find(e=>e.status)?.hora||o.ultimo.hora):'')+(o.concluida?' · OM concluída':'');
  $('cOmLinha').innerHTML=o.eventos.map(e=>`<div class="c-ev"><b style="font-size:15px">${esc(e.hora)}</b><div><div style="display:flex;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap">${e.status?dot(e.status):'<span class="c-inc">▲</span>'}${esc(e.titulo)}<span class="c-tag ${e.fonte==='ccm'?'ccm':''}">${e.fonte==='app'?'via app':'CCM'}</span></div>
- <div style="font-size:13px;color:#4f6b69;margin-top:3px">${e.fonte==='app'?esc(e.nome+' · '+e.turma)+(temGps(e)?' · GPS ±'+esc(e.precisao)+' m':e.local?' · local: '+esc(e.local):''):''}${e.desvio?'<br>'+esc(e.desvio):''}${e.motivo?'<br>'+esc(e.motivo):''}${e.obs?esc(e.obs):''}</div></div></div>`).join('')||'<p style="margin:0;color:#4f6b69">Nenhum registro ainda.</p>'}
+ <div style="font-size:13px;color:#4f6b69;margin-top:3px">${e.fonte==='app'?esc(e.nome+' · '+e.turma)+(temGps(e)?' · GPS ±'+esc(e.precisao)+' m':e.local?' · local: '+esc(e.local):' · sem localização'):''}${e.situacao?'<br><b style="color:#8a4b00">'+esc(e.situacao)+'</b>':''}${e.ajuda==='Sim'?'<br><b style="color:#b3132b">Precisa de cadeia de ajuda para iniciar</b>':''}${e.desvio?'<br>'+esc(e.desvio):''}${e.motivo?'<br>'+esc(e.motivo):''}${e.obs?esc(e.obs):''}</div></div></div>`).join('')||'<p style="margin:0;color:#4f6b69">Nenhum registro ainda.</p>'}
 function novoId(){let d=new Date(),L='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',p=d.toLocaleString('sv-SE',{timeZone:FUSO}).replace(/\D/g,'');return p.slice(0,8)+'-'+p.slice(8,12)+'-'+[...crypto.getRandomValues(new Uint8Array(5))].map(x=>L[x%32]).join('')}
 async function registrarEtapa(e){e.preventDefault();let st=$('eStatus').value,h=$('eHora').value,obs=$('eObs').value.trim();
  if(!/^\d{2}:\d{2}$/.test(h)){toast('Informe o horário.');return}
@@ -507,7 +522,7 @@ $('cForm').onsubmit=async e=>{e.preventDefault();let it={...(cs.editando||{})};C
 
 // ----- exportar -----
 $('cCsv').addEventListener('click',function(){let col=['OM','Data','Processo','Turma','Local','Área','Descrição','RAC','PTS','OM vermelha','Incluída','Fora da programação','Status atual','Último registro','Origem','Linha do tempo'];
- let linhas=filtradas().map(o=>[o.om,o.data,o.processo,o.turma,o.local||o.localInf,o.area,o.descricao,o.rac,o.pts?'Sim':'Não',o.vermelha?'Sim':'Não',o.incluida?'Sim':'Não',o.fora?'Sim':'Não',o.status,o.ultimo?o.ultimo.hora+' '+o.ultimo.titulo:'',o.ultimo?(o.ultimo.fonte==='app'?'App':'CCM'):'',o.eventos.map(e=>`${e.hora} ${e.titulo} (${e.fonte==='app'?'app':'CCM'})${e.desvio?': '+e.desvio:''}${e.obs?': '+e.obs:''}`).join(' | ')]);
+ let linhas=filtradas().map(o=>[o.om,o.data,o.processo,o.turma,o.local||o.localInf,o.area,o.descricao,o.rac,o.pts?'Sim':'Não',o.vermelha?'Sim':'Não',o.incluida?'Sim':'Não',o.fora?'Sim':'Não',o.status,o.ultimo?o.ultimo.hora+' '+o.ultimo.titulo:'',o.ultimo?(o.ultimo.fonte==='app'?'App':'CCM'):'',o.eventos.map(e=>`${e.hora} ${e.titulo} (${e.fonte==='app'?'app':'CCM'})${e.situacao?': '+e.situacao:''}${e.ajuda==='Sim'?', pediu cadeia de ajuda':''}${e.desvio?': '+e.desvio:''}${e.obs?': '+e.obs:''}`).join(' | ')]);
  let csv=[col,...linhas].map(l=>l.map(x=>{x=String(x??'');if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');
  this.download='ccm_'+cs.dia+'.csv';this.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+csv)});
 
