@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Registro da equipe CCM</title>
-<meta name="claude:search" content="Formulário de celular para equipes de campo registrarem chegada, início, desvio, conclusão ou pedido de inclusão de uma OM. A pessoa escolhe a ação, digita o número da OM e o local, e a página envia o registro com horário e localização para a planilha do CCM. Visual verde e branco, botões grandes.">
+<meta name="claude:search" content="Formulário de celular para equipes de campo registrarem chegada, início, desvio, conclusão ou pedido de inclusão de uma OM. A pessoa escolhe a ação, digita o número da OM e o local, e a página envia o registro com horário e localização para a planilha do CCM. Tem uma área do CCM, protegida por senha, com o painel de acompanhamento. Visual verde e branco, botões grandes.">
 <meta name="theme-color" content="#006b63">
 <style>
 :root{color-scheme:light;--g:#006b63;--tinta:#15383b;--suave:#4f6b69;--linha:#d3e1de;--fundo:#f5f8f7;--erro:#a3202f}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.45 Arial,'Segoe UI',sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #48bcb1;outline-offset:2px}.hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{background:var(--g);color:#fff;border-top:6px solid #e5b729}header>div{max-width:560px;margin:auto;padding:12px 16px 16px}
-header .linha{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}header .linha button{background:none;border:0;color:#fff;text-decoration:underline;padding:10px 0;font-size:14px}
-h1{font-size:24px;line-height:1.2;margin:6px 0 0}main{max-width:560px;margin:auto;padding:4px 16px 48px}h2{font-size:18px;margin:24px 0 10px}
-form{display:grid;gap:20px;margin-top:18px}label.t,legend{display:block;font-weight:700;margin-bottom:7px;padding:0}fieldset{border:0;margin:0;padding:0}
-input:not([type=radio]),select,textarea{width:100%;min-height:52px;padding:12px;border:1.5px solid #9db8b4;border-radius:10px;background:#fff;font-size:17px}textarea{min-height:110px;resize:vertical}
-#om{font-size:22px;font-weight:700;letter-spacing:.5px}.ajuda{font-size:14.5px;color:var(--suave);margin:6px 0 0}.erro{color:var(--erro);font-weight:700;margin:0}
+#appCampo header{background:var(--g);color:#fff;border-top:6px solid #e5b729}#appCampo header>div{max-width:560px;margin:auto;padding:12px 16px 16px}
+#appCampo header .linha{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}#appCampo header .acoes{display:flex;align-items:center;gap:14px}#appCampo header a.ccm{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:1px solid #ffffff99;border-radius:20px;padding:7px 12px}#appCampo header .linha button{background:none;border:0;color:#fff;text-decoration:underline;padding:10px 0;font-size:14px}
+#appCampo h1{font-size:24px;line-height:1.2;margin:6px 0 0}#appCampo main{max-width:560px;margin:auto;padding:4px 16px 48px}#appCampo h2{font-size:18px;margin:24px 0 10px}
+#appCampo form{display:grid;gap:20px;margin-top:18px}#appCampo label.t,#appCampo legend{display:block;font-weight:700;margin-bottom:7px;padding:0}#appCampo fieldset{border:0;margin:0;padding:0}
+#appCampo input:not([type=radio]),#appCampo select,#appCampo textarea{width:100%;min-height:52px;padding:12px;border:1.5px solid #9db8b4;border-radius:10px;background:#fff;font-size:17px}#appCampo textarea{min-height:110px;resize:vertical}
+#appCampo #om{font-size:22px;font-weight:700;letter-spacing:.5px}.ajuda{font-size:14.5px;color:var(--suave);margin:6px 0 0}.erro{color:var(--erro);font-weight:700;margin:0}
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:12px;border:1.5px solid var(--g);background:var(--g);color:#fff;font-weight:700;padding:12px 16px;text-decoration:none;text-align:center}.btn.alt{background:#fff;color:var(--g)}.btn:disabled{opacity:.6}
 .link{background:none;border:0;color:var(--g);font-weight:700;text-decoration:underline;padding:10px 0;text-align:left}
 </style></head><body>
-<header><div><div class="linha"><span id="quem">Centro de Monitoramento</span><button type="button" id="trocar" class="hidden">Trocar</button></div><h1 id="titulo">Registro da equipe</h1></div></header>
+<div id="appCampo">
+<header><div><div class="linha"><span id="quem">Centro de Monitoramento</span><span class="acoes"><button type="button" id="trocar" class="hidden">Trocar</button><a href="#ccm" class="ccm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Acesso CCM</a></span></div><h1 id="titulo">Registro da equipe</h1></div></header>
 <main>
 
 <style>
@@ -57,12 +58,176 @@ input:not([type=radio]),select,textarea{width:100%;min-height:52px;padding:12px;
 
 <section id="tPerfil" class="hidden"><form id="fPerfil" novalidate><div><label class="t" for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="60"></div><div><label class="t" for="turma">Sua turma</label><input id="turma" list="turmas" autocapitalize="characters" maxlength="12" placeholder="Ex.: TMCI01"><datalist id="turmas"></datalist></div><p class="erro" id="ePerfil" role="alert"></p><button class="btn">Continuar</button><p class="ajuda">Seu nome e sua turma ficam guardados só neste celular.</p></form></section>
 </main>
+</div>
+<style>
+#appCcm{font-size:14px;line-height:1.4;color:#15383b}
+#appCcm input:not([type=checkbox]),#appCcm select,#appCcm textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #cbdcd9;border-radius:7px;background:#fff;min-width:0;font-size:14px}
+#appCcm label.cl{display:block;font-size:11px;font-weight:700;color:#466666}
+#appCcm label.cl>input,#appCcm label.cl>select,#appCcm label.cl>textarea{margin-top:4px}
+.cb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:7px;border:1px solid #006b63;background:#006b63;color:#fff;font-weight:700;white-space:nowrap;text-decoration:none;cursor:pointer}
+.cb.alt{background:#fff;color:#006b63}.cb.soft{background:#e6f3ef;border-color:#e6f3ef;color:#004d49}.cb:disabled{opacity:.6;cursor:default}
+.clink{background:none;border:0;padding:8px 0;color:#006b63;font-weight:700;text-decoration:underline;cursor:pointer}
+.cdot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+/* login */
+.c-login{min-height:100vh;display:flex;flex-wrap:wrap}
+.c-login .lado{flex:1 1 420px;background:#006b63;color:#fff;border-top:8px solid #e5b729;padding:56px 48px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.c-login .lado h1{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0}
+.c-login .lado p{margin:0;font-size:17px;line-height:1.5;color:#e4f6f1;max-width:440px}
+.c-login .area{flex:1 1 420px;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+.c-login form{width:min(420px,100%);background:#fff;border:1px solid #d3e1de;border-radius:16px;padding:34px;box-sizing:border-box;display:grid;gap:16px;box-shadow:0 10px 30px #0a3a3614}
+.c-login h2{margin:0;font-size:24px}
+.c-login input{min-height:48px;font-size:16px!important}
+.c-login .cb{min-height:50px;font-size:16px}
+.c-erro{margin:0;color:#a3202f;background:#fce5e8;border-radius:8px;padding:10px 12px;font-weight:700}
+/* painel */
+.c-top{background:#fff;border-bottom:1px solid #d8e5e3;border-top:7px solid #006b63;padding:16px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.c-top h1{margin:0;font-size:clamp(22px,2.6vw,32px);color:#003e40;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.c-top h1 span{color:#006b63}
+.c-top .acoes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.c-vivo{display:inline-flex;align-items:center;gap:8px;border-radius:20px;padding:7px 14px;font-weight:700;background:#dff3e8;color:#0a6031}
+.c-vivo.ruim{background:#fce5e8;color:#8e2433}.c-vivo.espera{background:#fdf0d2;color:#6b4a00}
+.c-wrap{max-width:1800px;margin:0 auto;padding:16px 20px 40px;display:grid;gap:14px}
+.c-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.c-bar label{flex:0 1 160px}.c-bar label.busca{flex:1 1 220px}
+.c-aviso{margin:0;padding:10px 12px;border-radius:8px;background:#fdf0d2;color:#6b4a00;font-weight:700}
+.c-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.c-kpis div{background:#fff;border:1px solid #d8e5e3;border-radius:10px;padding:12px 16px}
+.c-kpis small{display:block;font-size:13px;color:#4f6b69}.c-kpis b{font-size:32px;color:#003e40}
+.c-duo{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.c-disc{flex:999 1 720px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px}
+.c-d{background:#fff;border:1px solid #d8e5e3;border-radius:8px;overflow:hidden;min-width:0}
+.c-d h3{margin:0;background:#006b63;color:#fff;text-align:center;font-size:16px;padding:10px}
+.c-teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px}
+.c-tm{border:1px solid #d2e5df;border-radius:6px;overflow:hidden;min-width:0}
+.c-tm h4{margin:0;background:#c5e8dd;color:#004d49;font-size:14px;text-align:center;padding:9px 2px;border-bottom:2px solid #78bdae}
+.c-ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 4px;padding:8px 4px;font-size:10px;text-align:center;line-height:1.2}
+.c-ct b{display:block;font-size:15px}
+.c-vazio{font-size:11px;color:#6f8582;text-align:center;padding:12px 4px}
+.c-mini{display:block;width:calc(100% - 10px);margin:5px;padding:0;border:1px solid #dce8e5;border-radius:8px;background:#fff;color:#164a45;text-align:center;font-size:10px;overflow:hidden;cursor:pointer}
+.c-mini:hover{background:#eef8f5}
+.c-mini .h{display:block;background:#f1f6f5;border-bottom:1px solid #e4ecea;padding:7px 3px;font-weight:700;font-size:11px;color:#174d4b;overflow-wrap:anywhere}
+.c-mini .s{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 3px 3px;font-weight:700}
+.c-mini .o{display:block;color:#55716d;padding:0 3px 6px}
+.c-mini .m{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:0 3px 6px;font-weight:700}
+.c-mini .dv{display:block;margin:0 5px 6px;background:#fce5e8;color:#8e2433;border-radius:4px;padding:4px;font-weight:700}
+.c-red{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#e63247;color:#fff;font-size:9px;font-weight:800}
+.c-inc{color:#00a76c}
+.c-fora{background:#fdf0d2;color:#6b4a00;border-radius:4px;padding:1px 5px}
+.c-feed{flex:1 1 320px;min-width:0;background:#fff;border:1px solid #d8e5e3;border-radius:10px;overflow:hidden}
+.c-feed .cab{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #d8e5e3;background:#e7f5f1}
+.c-feed h2{margin:0;font-size:16px;color:#003e40}
+.c-novos{font-size:12px;font-weight:700;background:#e5b729;color:#3d2d00;border-radius:12px;padding:3px 9px}
+.c-feed ol{list-style:none;margin:0;padding:0;max-height:760px;overflow:auto}
+.c-feed li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px 16px;border-bottom:1px solid #e5efed}
+.c-feed li.novo{background:#fffaea}
+.c-feed .t{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:#15383b;text-align:left;cursor:pointer}
+.c-feed .sub{font-size:12.5px;color:#4f6b69;margin-top:2px}
+.c-feed .dv{font-size:12.5px;background:#fce5e8;color:#8e2433;border-radius:6px;padding:6px 8px;margin-top:6px}
+.c-feed a{font-size:12.5px;font-weight:700;display:inline-block;padding:5px 0 0;color:#006b63}
+.c-leg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#fff;border:1px solid #d8e5e3;border-radius:8px;padding:10px 14px;font-size:12px}
+.c-leg span{display:inline-flex;align-items:center;gap:5px}
+.c-tab{background:#fff;border:1px solid #d8e5e3;border-radius:10px;overflow:hidden}
+.c-tab .cab{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #d8e5e3}
+.c-tab h2{margin:0;font-size:16px}
+.c-t{width:100%;min-width:1100px;border-collapse:separate;border-spacing:0;font-size:12.5px}
+.c-t th{background:#e7f4f0;color:#00564f;text-align:left;padding:9px;position:sticky;top:0}
+.c-t td{padding:9px;border-bottom:1px solid #e2ecea;vertical-align:middle}
+.c-t .st{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+/* modais */
+.c-modal{position:fixed;inset:0;background:#082f2d99;display:flex;align-items:center;justify-content:center;padding:14px;z-index:30}
+.c-box{width:min(920px,100%);max-height:92vh;overflow:auto;background:#f5f8f7;border-radius:12px;padding:22px;box-sizing:border-box;box-shadow:0 15px 50px #0004}
+.c-mh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.c-mh h2{margin:0;font-size:26px;color:#003e40}.c-mh p{margin:4px 0 0}
+.c-chip{display:inline-flex;align-items:center;gap:8px;border-radius:20px;padding:7px 13px;font-weight:700;background:#fff;border:1px solid #d8e5e3;margin-top:12px}
+.c-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.c-card{background:#fff;border:1px solid #d8e5e3;border-radius:12px;padding:14px 16px;min-width:0}
+.c-card h3{margin:0 0 8px;font-size:15px}
+.c-map{display:block;width:100%;height:220px;border:0;border-radius:8px;background:#e3efe9}
+.c-kv{display:grid;grid-template-columns:140px minmax(0,1fr);gap:6px 10px;font-size:13px}
+.c-kv span{color:#4f6b69}
+.c-ev{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid #e5efed}
+.c-ev:last-child{border-bottom:0}
+.c-tag{font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px;background:#e7f5f1;color:#00564f}
+.c-tag.ccm{background:#fdf0d2;color:#6b4a00}
+.c-et{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.c-et label:nth-child(1){flex:0 1 210px}.c-et label:nth-child(2){flex:0 1 110px}.c-et label:nth-child(3){flex:1 1 240px}
+.c-fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.c-fg .full{grid-column:1/-1}
+.c-check{display:flex!important;align-items:center;gap:8px;font-size:13px!important;color:#15383b!important;min-height:40px}
+.c-check input{width:18px;height:18px;accent-color:#006b63}
+.c-toast{position:fixed;bottom:20px;right:20px;max-width:min(420px,calc(100% - 40px));padding:12px 16px;background:#004d49;color:#fff;border-radius:8px;display:none;z-index:40}
+.c-toast.on{display:block}
+@media(max-width:700px){.c-teams{grid-template-columns:repeat(2,minmax(0,1fr))}.c-login .lado{padding:32px 22px}}
+</style>
+<div id="appCcm" class="hidden">
+<section id="cLogin" class="c-login hidden">
+ <div class="lado"><p style="font-weight:700;color:#cdeee6;font-size:15px">Registro da equipe CCM</p><h1>Centro de Monitoramento</h1><p>Acompanhe a chegada, o início, os desvios e as conclusões enviados pelas equipes de campo.</p></div>
+ <div class="area"><form id="cfLogin" novalidate>
+  <h2>Acesso CCM</h2>
+  <label class="cl" for="cUser">Login</label><input id="cUser" autocomplete="username" maxlength="40" style="margin-top:-10px">
+  <label class="cl" for="cPass">Senha</label><input id="cPass" type="password" autocomplete="current-password" maxlength="60" style="margin-top:-10px">
+  <p class="c-erro hidden" id="cErr" role="alert"></p>
+  <button class="cb" id="cEntrar">Entrar no painel</button>
+  <button type="button" class="clink" id="cVoltar" style="justify-self:start">Voltar ao registro da equipe</button>
+ </form></div>
+</section>
+<section id="cPainel" class="hidden">
+ <div class="c-top"><h1>CENTRO DE MONITORAMENTO <span id="cDiaTxt"></span></h1>
+  <div class="acoes"><span class="c-vivo espera" id="cVivo" role="status">Carregando…</span><button type="button" class="cb soft" id="cAtualizar">Atualizar</button><button type="button" class="clink" id="cSair">Sair</button></div></div>
+ <div class="c-wrap">
+  <div class="c-bar">
+   <label class="cl">Data<input id="cData" type="date"></label>
+   <label class="cl">Disciplina<select id="cProc"><option value="">Todas</option><option>Civil</option><option>Elétrica</option><option>Hidráulica</option><option>Alpinismo</option></select></label>
+   <label class="cl">Turma<select id="cTurma"><option value="">Todas</option></select></label>
+   <label class="cl busca">Buscar OM, local ou descrição<input id="cBusca" placeholder="Buscar OM..."></label>
+   <button type="button" class="cb" id="cImportar">Importar base SAP</button>
+   <button type="button" class="cb alt" id="cIncluir">+ Incluir OM</button>
+   <a class="cb soft" id="cCsv" href="#" download="ccm.csv">Exportar CSV</a>
+   <input id="cArquivo" type="file" accept=".xlsx,.csv" class="hidden">
+  </div>
+  <p class="c-aviso hidden" id="cAviso" role="status"></p>
+  <section class="c-kpis" id="cKpis"></section>
+  <div class="c-duo">
+   <section class="c-disc" id="cDisc"></section>
+   <aside class="c-feed"><div class="cab"><h2>Chegando do campo</h2><span class="c-novos hidden" id="cNovos"></span></div><ol id="cFeed"></ol></aside>
+  </div>
+  <section class="c-leg" id="cLeg"></section>
+  <section class="c-tab"><div class="cab"><h2>Base operacional de OMs</h2><span id="cCount" style="font-size:12px;color:#69807d"></span></div>
+   <div style="overflow:auto;max-height:560px"><table class="c-t"><thead><tr><th>OM</th><th>Processo</th><th>Turma</th><th>Local / área</th><th>Descrição</th><th>RAC / PTS</th><th>OM vermelha</th><th>Incluída</th><th>Status atual</th><th>Último registro</th><th>Origem</th><th></th></tr></thead><tbody id="cTbody"></tbody></table></div></section>
+ </div>
+</section>
+<div id="cModalOm" class="c-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cOmTitulo"><div class="c-box" id="cOmBox"></div></div>
+<div id="cModalForm" class="c-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cFormTitulo"><form class="c-box" id="cForm" novalidate>
+ <div class="c-mh"><h2 id="cFormTitulo">Incluir OM</h2><button type="button" class="clink" data-fechar>Fechar</button></div>
+ <p id="cFormSub" style="margin:4px 0 14px;color:#4f6b69"></p>
+ <div class="c-fg">
+  <label class="cl">Número da OM *<input id="fOm" inputmode="numeric" maxlength="14"></label>
+  <label class="cl">Data *<input id="fData" type="date"></label>
+  <label class="cl">Turma / centro de trabalho *<input id="fTurma" maxlength="12" placeholder="TMCI01"></label>
+  <label class="cl">Processo<select id="fProc"><option>Civil</option><option>Elétrica</option><option>Hidráulica</option><option>Alpinismo</option></select></label>
+  <label class="cl">Coletor de custo<input id="fCusto" maxlength="30"></label>
+  <label class="cl">Local<input id="fLocal" maxlength="120"></label>
+  <label class="cl">Área<select id="fArea"><option value="">Não informada</option><option>Ferrovia</option><option>Porto</option><option>Pelotização</option><option>Matricial</option></select></label>
+  <label class="cl">RACs (separados por vírgula)<input id="fRac" maxlength="120" placeholder="RAC01, RAC03"></label>
+  <label class="cl full">Descrição<input id="fDesc" maxlength="200"></label>
+  <label class="cl c-check"><input type="checkbox" id="fPts">PTS aplicável</label>
+  <label class="cl c-check"><input type="checkbox" id="fRed">OM vermelha</label>
+  <label class="cl c-check"><input type="checkbox" id="fInc">OM incluída no dia</label>
+  <label class="cl c-check"><input type="checkbox" id="fCli">Cliente informado</label>
+ </div>
+ <p class="c-erro hidden" id="fErro" role="alert" style="margin-top:12px"></p>
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button type="button" class="cb alt" data-fechar>Cancelar</button><button class="cb" id="fSalvar">Salvar</button></div>
+</form></div>
+<div id="cToast" class="c-toast" role="status" aria-live="polite"></div>
+</div>
 <script>
-{
 // ===== CONFIGURAÇÃO =====
 // Link do Apps Script, terminado em /exec
 const RECEBIMENTO='https://script.google.com/macros/s/AKfycby6bWVE5jKMpQOIYaKoHkxt0SP6OkeRJEeIhsCuISpExKyHr2NOW8BJ3P8rGLSa8JRIFg/exec';
 // ========================
+</script>
+<script>
+{
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const OPCOES=[['chegada','Reportar chegada da equipe na frente de trabalho'],['inicio','Reportar início da atividade'],['desvio','Reportar desvio'],['conclusao_dia','Reportar conclusão da atividade prevista para o dia'],['inclusao','Solicitar inclusão de atividade'],['conclusao_total','Reportar conclusão da atividade completa']];
 const TURMAS=['TMCI','TMEL','TMHI','TMAL'].flatMap(p=>[1,2,3].map(n=>p+'0'+n));
@@ -108,7 +273,7 @@ function capturar(){
  prazo=setTimeout(()=>{vencido=true;if(melhor)fim()},15000)}
 $('gps').onclick=capturar;
 // quem já autorizou não precisa tocar no botão
-async function gpsAutomatico(){if(localValido())return;try{let p=await navigator.permissions.query({name:'geolocation'});if(p.state==='granted'&&!localValido()&&!$('tPrincipal').classList.contains('hidden'))capturar()}catch{}}
+async function gpsAutomatico(){if(localValido())return;try{let p=await navigator.permissions.query({name:'geolocation'});if(p.state==='granted'&&!localValido()&&!$('tPrincipal').classList.contains('hidden')&&!$('appCampo').classList.contains('hidden'))capturar()}catch{}}
 $('abrirManual').onclick=()=>{abrirManual();$('locSel').focus()};
 $('locSel').onchange=()=>{let o=$('locSel').value==='outro';$('locTxt').classList.toggle('hidden',!o);if(o)$('locTxt').focus()};
 function localEscolhido(){if(localValido())return{gps:true,lat:local.lat.toFixed(6),lng:local.lng.toFixed(6),precisao:local.prec,local:'',txt:`${local.lat.toFixed(6)}, ${local.lng.toFixed(6)} (±${local.prec} m)\nhttps://maps.google.com/?q=${local.lat.toFixed(6)},${local.lng.toFixed(6)}`};
@@ -154,6 +319,241 @@ $('novo').onclick=iniciar;
 function listar(){let hj=diaLocal(new Date()),l=envios.filter(x=>diaLocal(new Date(x.quando))===hj).reverse();$('blocoEnvios').classList.toggle('hidden',!l.length);
  $('envios').innerHTML=l.map((x,i)=>`<li><b>${hhmm(new Date(x.quando))}</b><div>${esc(x.acao.replace(/^Reportar |^Solicitar /,''))}<small>OM ${esc(x.om)} · ${x.estado==='enviado'?'recebido':x.estado==='recusado'?'não aceito':'aguardando envio'}</small></div><a href="${esc(linkWhats(x.texto))}" target="_blank" rel="noopener">WhatsApp</a></li>`).join('')}
 iniciar();pintar();esvaziar();
+}
+</script>
+<script>
+// ===================== ÁREA DO CCM =====================
+{
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATUSES=['Não iniciada','Equipe no local','Execução iniciada','Interrupção','Pausa','Desvio','Executado o previsto','Executado parcialmente'];
+const CORES=['#a6adb2','#69c9ef','#174f9d','#e48b33','#8d72c6','#e34250','#009739','#f0c32d'];
+const CURTO={'Não iniciada':'Não iniciada','Equipe no local':'Equipe no local','Execução iniciada':'Em execução','Interrupção':'Interrompida','Pausa':'Pausa','Desvio':'Desvio','Executado o previsto':'Executado','Executado parcialmente':'Parcial'};
+// ação do app -> status do painel (inclusão não muda o status)
+const MAPA={chegada:'Equipe no local',inicio:'Execução iniciada',desvio:'Desvio',conclusao_dia:'Executado o previsto',conclusao_total:'Executado o previsto',inclusao:''};
+const ACAO_TXT={chegada:'Chegada da equipe',inicio:'Início da atividade',desvio:'Desvio',conclusao_dia:'Conclusão do previsto para o dia',conclusao_total:'Conclusão da atividade completa',inclusao:'Pedido de inclusão'};
+const DISC=[['Civil','TMCI'],['Elétrica','TMEL'],['Hidráulica','TMHI'],['Alpinismo','TMAL']];
+const FUSO='America/Sao_Paulo',CHAVE='ccm_admin_sessao',NOVO_MIN=15;
+const hoje=()=>new Date().toLocaleDateString('en-CA',{timeZone:FUSO});
+const hora=ms=>new Date(ms).toLocaleTimeString('pt-BR',{timeZone:FUSO,hour:'2-digit',minute:'2-digit'});
+const msDe=(d,h)=>new Date(`${d}T${h||'00:00'}:00-03:00`).getTime();
+const cor=s=>CORES[Math.max(0,STATUSES.indexOf(s))];
+const dot=s=>`<i class="cdot" style="background:${cor(s)}" aria-hidden="true"></i>`;
+const procDe=t=>{t=String(t||'').toUpperCase();return t.startsWith('TMEL')?'Elétrica':t.startsWith('TMHI')?'Hidráulica':t.startsWith('TMAL')?'Alpinismo':'Civil'};
+const temGps=e=>e&&e.lat!==''&&e.lat!=null&&e.lng!==''&&e.lng!=null;
+const linkMapa=e=>`https://www.google.com/maps?q=${Number(e.lat)},${Number(e.lng)}`;
+let cs={token:'',expira:0,dia:hoje(),prog:[],regs:[],etapas:[],oms:[],sel:'',em:0,carregando:false,erro:'',editando:null};
+try{let s=JSON.parse(localStorage.getItem(CHAVE));if(s&&s.expira>Date.now()){cs.token=s.token;cs.expira=s.expira}}catch{}
+
+function toast(t){$('cToast').textContent=t;$('cToast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('cToast').classList.remove('on'),4000)}
+function aviso(t){$('cAviso').textContent=t||'';$('cAviso').classList.toggle('hidden',!t)}
+
+async function api(corpo){
+ if(!RECEBIMENTO)throw new Error('App sem o link de recebimento.');
+ let c=new AbortController(),t=setTimeout(()=>c.abort(),60000),j;
+ try{j=await(await fetch(RECEBIMENTO,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corpo),signal:c.signal})).json()}
+ catch(e){throw new Error(e.name==='AbortError'?'O servidor demorou para responder.':'Sem conexão com a planilha.')}
+ finally{clearTimeout(t)}
+ if(j.sessao===false){sairLocal(j.erro);throw new Error(j.erro)}
+ return j}
+
+// ----- navegação: #ccm abre esta área -----
+function ativo(){return location.hash==='#ccm'}
+function rota(){let a=ativo();document.getElementById('appCampo').classList.toggle('hidden',a);$('appCcm').classList.toggle('hidden',!a);
+ document.title=a?'CCM | Monitoramento':'Registro da equipe CCM';if(!a)return;
+ if(cs.token&&cs.expira>Date.now()){mostrarPainel()}else{$('cLogin').classList.remove('hidden');$('cPainel').classList.add('hidden');$('cUser').focus()}}
+addEventListener('hashchange',rota);
+$('cVoltar').onclick=()=>{location.hash=''};
+
+$('cfLogin').onsubmit=async e=>{e.preventDefault();let l=$('cUser').value.trim(),s=$('cPass').value;
+ if(!l||!s){$('cErr').textContent='Preencha login e senha.';$('cErr').classList.remove('hidden');return}
+ $('cEntrar').disabled=true;$('cEntrar').textContent='Entrando…';$('cErr').classList.add('hidden');
+ try{let j=await api({op:'login',login:l,senha:s});if(!j.ok)throw new Error(j.erro);
+  cs.token=j.token;cs.expira=j.expira;try{localStorage.setItem(CHAVE,JSON.stringify({token:j.token,expira:j.expira}))}catch{}
+  $('cPass').value='';mostrarPainel()}
+ catch(err){$('cErr').textContent=err.message;$('cErr').classList.remove('hidden');$('cPass').select()}
+ finally{$('cEntrar').disabled=false;$('cEntrar').textContent='Entrar no painel'}};
+
+function sairLocal(msg){cs.token='';cs.expira=0;try{localStorage.removeItem(CHAVE)}catch{}fecharModais();
+ $('cPainel').classList.add('hidden');$('cLogin').classList.remove('hidden');if(msg){$('cErr').textContent=msg;$('cErr').classList.remove('hidden')}}
+$('cSair').onclick=()=>{let t=cs.token;sairLocal();if(t)api({op:'sair',token:t}).catch(()=>{})};
+
+function mostrarPainel(){$('cLogin').classList.add('hidden');$('cPainel').classList.remove('hidden');$('cData').value=cs.dia;legenda();carregar()}
+
+// ----- dados -----
+async function carregar(){if(cs.carregando||!cs.token)return;cs.carregando=true;vivo();
+ let dia=cs.dia;
+ try{let j=await api({op:'dados',token:cs.token,data:dia});if(!j.ok)throw new Error(j.erro);if(dia!==cs.dia)return;
+  cs.prog=j.programacao||[];cs.regs=j.registros||[];cs.etapas=j.etapas||[];cs.em=Date.now();cs.erro='';montar();render()}
+ catch(e){cs.erro=e.message}
+ finally{cs.carregando=false;vivo()}}
+function vivo(){let v=$('cVivo');if(!v)return;
+ if(cs.carregando&&!cs.em){v.className='c-vivo espera';v.textContent='Carregando…';return}
+ if(cs.erro){v.className='c-vivo ruim';v.textContent=cs.erro+' Tentando de novo.';return}
+ let s=Math.round((Date.now()-cs.em)/1000);v.className='c-vivo';v.innerHTML='<i class="cdot" style="background:#009739"></i>'+(cs.dia===hoje()?'Ao vivo · ':'')+'atualizado há '+(s<60?s+' s':Math.round(s/60)+' min')}
+setInterval(()=>{if(ativo()&&cs.token&&!document.hidden)carregar()},30000);
+setInterval(vivo,5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ativo()&&cs.token&&Date.now()-cs.em>20000)carregar()});
+$('cAtualizar').onclick=carregar;
+
+function novoOm(om,turma,extra){return{om,data:cs.dia,processo:procDe(turma),turma:String(turma||'').toUpperCase(),local:'',area:'',coletorCusto:'',descricao:'',rac:'',pts:false,vermelha:false,incluida:true,clienteInformado:false,fora:true,eventos:[],...extra}}
+function montar(){let m=new Map();
+ cs.prog.forEach(p=>m.set(p.om,{...p,fora:false,eventos:[]}));
+ cs.regs.forEach(r=>{if(!m.has(r.om))m.set(r.om,novoOm(r.om,r.turma,{local:r.local||''}));
+  m.get(r.om).eventos.push({...r,fonte:'app',status:MAPA[r.acao]||'',titulo:ACAO_TXT[r.acao]||'Registro',hora:hora(r.quando),ord:r.quando})});
+ cs.etapas.forEach(e=>{if(!m.has(e.om))m.set(e.om,novoOm(e.om,''));
+  m.get(e.om).eventos.push({fonte:'ccm',status:e.status,titulo:e.status,hora:e.hora,quando:msDe(cs.dia,e.hora),ord:e.em||Date.now(),obs:e.obs})});
+ cs.oms=[...m.values()].map(o=>{o.eventos.sort((a,b)=>Math.floor(a.quando/60000)-Math.floor(b.quando/60000)||a.ord-b.ord);let r=[...o.eventos].reverse();
+  o.status=r.find(e=>e.status)?.status||STATUSES[0];o.ultimo=r[0]||null;o.gps=r.find(temGps)||null;
+  o.localInf=r.find(e=>e.local)?.local||'';o.concluida=o.eventos.some(e=>e.acao==='conclusao_total');
+  o.desvio=r.find(e=>e.acao==='desvio')||null;return o}).sort((a,b)=>a.turma.localeCompare(b.turma)||a.om.localeCompare(b.om))}
+function filtradas(){let q=$('cBusca').value.trim().toLowerCase(),p=$('cProc').value,t=$('cTurma').value;
+ return cs.oms.filter(o=>(!p||o.processo===p)&&(!t||o.turma===t)&&(!q||[o.om,o.local,o.descricao,o.area].join(' ').toLowerCase().includes(q)))}
+const idx=s=>STATUSES.indexOf(s);
+
+// ----- desenho -----
+function render(){let [a,m,d]=cs.dia.split('-');$('cDiaTxt').textContent=`${d}/${m}/${a}`;
+ let atual=$('cTurma').value,ts=[...new Set(cs.oms.filter(o=>!$('cProc').value||o.processo===$('cProc').value).map(o=>o.turma).filter(Boolean))].sort();
+ $('cTurma').innerHTML='<option value="">Todas</option>'+ts.map(t=>`<option>${esc(t)}</option>`).join('');$('cTurma').value=ts.includes(atual)?atual:'';
+ let f=filtradas();kpis(f);disciplinas(f);feed();tabela(f);
+ if(!$('cModalOm').classList.contains('hidden')&&cs.sel)linhaTempo();
+ aviso(!cs.prog.length&&cs.dia===hoje()?'Nenhuma OM programada para hoje. Use “Importar base SAP” para carregar a programação.':'')}
+function kpis(f){let n=s=>f.filter(o=>s.includes(idx(o.status))).length;
+ $('cKpis').innerHTML=[['Previstas',f.filter(o=>!o.incluida).length,'#003e40'],['Equipe no local / em execução',n([1,2]),'#174f9d'],['Desvios',n([5]),'#c4283a'],['Interrupção / pausa',n([3,4]),'#8a4b00'],['Executadas',n([6,7]),'#007a30'],['Incluídas no dia',f.filter(o=>o.incluida).length,'#003e40']]
+  .map(([t,v,c])=>`<div><small>${t}</small><b style="color:${c}">${v}</b></div>`).join('')}
+function mini(o){let u=o.ultimo,marc=[o.vermelha?'<span class="c-red" title="OM vermelha">OM</span>':'',o.incluida?'<span class="c-inc" title="Incluída no dia">▲</span>':'',
+ ...String(o.rac||'').split(/[,;]+/).map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`),o.pts?'<span>⚠ PTS</span>':'',o.fora?'<span class="c-fora">Fora da programação</span>':''].filter(Boolean).join('');
+ return `<button type="button" class="c-mini" data-om="${esc(o.om)}"><span class="h">${esc(o.om)}</span><span class="s">${dot(o.status)}${esc(CURTO[o.status]||o.status)}${o.concluida?' · OM concluída':''}</span>
+ <span class="o">${u?(u.fonte==='app'?'via app':'CCM')+' · '+esc(u.hora):'sem registro'}</span>${marc?`<span class="m">${marc}</span>`:''}${o.status==='Desvio'&&o.desvio?`<span class="dv">${esc(o.desvio.desvio.slice(0,70))}</span>`:''}</button>`}
+function disciplinas(f){let p=$('cProc').value,t=$('cTurma').value,q=$('cBusca').value.trim();
+ $('cDisc').innerHTML=DISC.map(([nome,pre])=>{if(p&&p!==nome)return '';let rr=f.filter(o=>o.processo===nome);
+  let teams=[...new Set([1,2,3].map(n=>pre+'0'+n).concat(rr.map(o=>o.turma).filter(Boolean)))].sort();
+  if(t)teams=teams.filter(x=>x===t);if(q)teams=teams.filter(x=>rr.some(o=>o.turma===x));
+  let semTurma=rr.filter(o=>!o.turma);if(!teams.length&&!semTurma.length)return '';
+  let card=(x,a)=>{let n=s=>a.filter(o=>s.includes(idx(o.status))).length;return `<div class="c-tm"><h4>${esc(x)}</h4><div class="c-ct"><div>Previstas<b>${a.filter(o=>!o.incluida).length}</b></div><div style="color:#007a30">Executadas<b>${n([6,7])}</b></div><div style="color:#c4283a">Desvios<b>${n([5])}</b></div><div>Incluídas<b>${a.filter(o=>o.incluida).length}</b></div></div>${a.length?a.map(mini).join(''):'<div class="c-vazio">Sem OMs</div>'}</div>`};
+  return `<div class="c-d"><h3>${nome.toUpperCase()}</h3><div class="c-teams">${teams.map(x=>card(x,rr.filter(o=>o.turma===x))).join('')}${semTurma.length?card('Sem turma',semTurma):''}</div></div>`}).join('')||'<div class="c-d"><div class="c-vazio" style="padding:30px">Nenhuma OM corresponde aos filtros.</div></div>'}
+function feed(){let lim=Date.now()-NOVO_MIN*60000,l=[...cs.regs].sort((a,b)=>b.quando-a.quando),novos=l.filter(r=>r.quando>lim).length;
+ $('cNovos').textContent=novos+(novos===1?' nos últimos 15 min':' nos últimos 15 min');$('cNovos').classList.toggle('hidden',!novos);
+ $('cFeed').innerHTML=l.slice(0,40).map(r=>{let st=MAPA[r.acao];return `<li class="${r.quando>lim?'novo':''}"><b>${esc(hora(r.quando))}</b><div style="min-width:0">
+ <button type="button" class="t" data-om="${esc(r.om)}">${r.acao==='inclusao'?'<span class="c-inc">▲</span>':dot(st)}${esc(ACAO_TXT[r.acao]||'Registro')}</button>
+ <div class="sub">OM ${esc(r.om)} · ${esc(r.turma)} · ${esc(r.nome)}</div>
+ ${r.desvio?`<div class="dv">${esc(r.desvio)}${r.outra==='Sim'?' · Pediu outra OM: '+esc(r.omNova):''}</div>`:''}${r.motivo?`<div class="sub">${esc(r.motivo)}</div>`:''}
+ ${temGps(r)?`<a href="${esc(linkMapa(r))}" target="_blank" rel="noopener">GPS ±${esc(r.precisao)} m · Abrir no mapa</a>`:`<div class="sub">Local informado: ${esc(r.local||'não informado')}</div>`}</div></li>`}).join('')||'<li><span></span><div class="sub">Nenhum registro do campo nesta data.</div></li>'}
+function legenda(){$('cLeg').innerHTML='<strong style="color:#004e4b">Legenda:</strong>'+STATUSES.map(s=>`<span>${dot(s)}${esc(s)}</span>`).join('')+'<span style="color:#b2c7c0">|</span><span><span class="c-red">OM</span> OM vermelha</span><span><b class="c-inc">▲</b> Incluída no dia</span><span>⚠ PTS</span><span style="color:#b2c7c0">|</span><span>via app = enviado pela equipe · CCM = lançado no painel</span>'}
+function tabela(f){$('cCount').textContent=f.length+(f.length===1?' OM exibida':' OMs exibidas');
+ $('cTbody').innerHTML=f.map(o=>{let u=o.ultimo;return `<tr><td><button type="button" class="clink" data-om="${esc(o.om)}">${esc(o.om)}</button></td><td>${esc(o.processo)}</td><td>${esc(o.turma||'—')}</td><td>${esc(o.local||o.localInf||'—')}<br><span style="color:#69807d">${esc(o.area)}</span></td><td>${esc(o.descricao||'—')}</td><td>${esc(o.rac||'—')}${o.pts?' · ⚠ PTS':''}</td><td>${o.vermelha?'<span class="c-red">OM</span>':'—'}</td><td>${o.incluida?'▲ Sim':'—'}${o.fora?'<br><span class="c-fora">Fora da programação</span>':''}</td><td><span class="st">${dot(o.status)}${esc(o.status)}</span></td><td>${u?esc(u.hora+' · '+u.titulo):'—'}</td><td>${u?(u.fonte==='app'?'App':'CCM'):'—'}</td><td><button type="button" class="cb soft" data-om="${esc(o.om)}" style="min-height:34px;padding:6px 10px">Abrir</button></td></tr>`}).join('')||'<tr><td colspan="12">Nenhuma OM corresponde aos filtros.</td></tr>'}
+$('cPainel').addEventListener('click',e=>{let b=e.target.closest('[data-om]');if(b)abrirOm(b.dataset.om)});
+['cProc','cTurma'].forEach(id=>$(id).addEventListener('change',render));$('cBusca').addEventListener('input',render);
+$('cData').addEventListener('change',()=>{if(!/^\d{4}-\d{2}-\d{2}$/.test($('cData').value))return;cs.dia=$('cData').value;cs.prog=[];cs.regs=[];cs.etapas=[];cs.oms=[];cs.em=0;render();carregar()});
+
+// ----- detalhe da OM -----
+function fecharModais(){$('cModalOm').classList.add('hidden');$('cModalForm').classList.add('hidden')}
+document.querySelectorAll('.c-modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-fechar]'))m.classList.add('hidden')});m.addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.add('hidden')})});
+function abrirOm(om){let o=cs.oms.find(x=>x.om===om);if(!o)return;cs.sel=om;let g=o.gps,dv=o.desvio,agora=new Date().toLocaleTimeString('pt-BR',{timeZone:FUSO,hour:'2-digit',minute:'2-digit'});
+ let mapa=g?`<iframe class="c-map" title="Mapa do último ponto enviado" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${g.lng-0.004},${g.lat-0.0025},${g.lng+0.004},${g.lat+0.0025}&amp;layer=mapnik&amp;marker=${g.lat},${g.lng}"></iframe>
+  <p style="margin:10px 0 0;font-weight:700">Último ponto · ${esc(g.hora)}</p><p style="margin:2px 0 0;color:#4f6b69">${Number(g.lat).toFixed(6)}, ${Number(g.lng).toFixed(6)} · precisão de ${esc(g.precisao)} m</p><a href="${esc(linkMapa(g))}" target="_blank" rel="noopener" style="display:inline-block;padding:8px 0 0;font-weight:700;color:#006b63">Abrir no Google Maps</a>`
+  :`<p style="margin:0;color:#4f6b69">${o.localInf?'Sem GPS. Local informado pela equipe: <b>'+esc(o.localInf)+'</b>':'Nenhuma localização recebida para esta OM.'}</p>`;
+ $('cOmBox').innerHTML=`<div class="c-mh"><div><h2 id="cOmTitulo">OM ${esc(o.om)}</h2><p>${esc(o.descricao||'Sem descrição')}${o.local?' · '+esc(o.local):''}</p>
+ <p style="color:#4f6b69;font-size:13px">${esc(o.processo)} · ${esc(o.turma||'sem turma')}${o.prioridade?' · Prioridade '+esc(o.prioridade):''}${o.fimPrev?' · Fim previsto '+esc(o.fimPrev.split('-').reverse().join('/')):''}</p></div><button type="button" class="clink" data-fechar>Fechar</button></div>
+ <span class="c-chip" id="cOmChip"></span>
+ <div class="c-g2"><section class="c-card"><h3>Localização</h3>${mapa}</section>
+ <section class="c-card"><h3>Dados da OM</h3><div class="c-kv">${dv?`<span>Último desvio</span><b style="color:#8e2433">${esc(dv.desvio)}</b><span>Pediu outra OM</span><b>${esc(dv.outra||'—')}${dv.outra==='Sim'?' · '+esc(dv.omNova):''}</b>`:''}
+ <span>Coletor de custo</span><b>${esc(o.coletorCusto||'—')}</b><span>Área</span><b>${esc(o.area||'—')}</b><span>RAC / PTS</span><b>${esc(o.rac||'—')}${o.pts?' · PTS':''}</b><span>OM vermelha</span><b>${o.vermelha?'Sim':'Não'}</b>
+ <span>Incluída no dia</span><b>${o.incluida?'Sim':'Não'}${o.fora?' · fora da programação':''}</b></div>
+ <button type="button" class="cb alt" id="cEditar" style="margin-top:14px">${o.fora?'Completar dados da OM':'Editar dados da OM'}</button></section></div>
+ <section class="c-card" style="margin-top:12px"><h3>Linha do tempo</h3><div id="cOmLinha"></div></section>
+ <form class="c-card c-et" id="cEtapa" style="margin-top:12px" novalidate><h3 style="flex:1 1 100%;margin:0">Registrar etapa pelo CCM</h3>
+ <label class="cl">Status<select id="eStatus">${STATUSES.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label>
+ <label class="cl">Horário<input id="eHora" type="time" value="${agora}"></label>
+ <label class="cl">Observação<input id="eObs" maxlength="300" placeholder="Descreva o ocorrido ou a ação do CCM..."></label>
+ <button class="cb" id="eSalvar">Registrar</button></form>`;
+ linhaTempo();$('cModalOm').classList.remove('hidden');$('cOmBox').scrollTop=0;$('cOmTitulo').setAttribute('tabindex','-1');$('cOmTitulo').focus();
+ $('cEditar').onclick=()=>abrirForm(o);$('cEtapa').onsubmit=registrarEtapa}
+function linhaTempo(){let o=cs.oms.find(x=>x.om===cs.sel);if(!o||!$('cOmLinha'))return;
+ $('cOmChip').innerHTML=dot(o.status)+esc(o.status)+(o.ultimo?' desde '+esc([...o.eventos].reverse().find(e=>e.status)?.hora||o.ultimo.hora):'')+(o.concluida?' · OM concluída':'');
+ $('cOmLinha').innerHTML=o.eventos.map(e=>`<div class="c-ev"><b style="font-size:15px">${esc(e.hora)}</b><div><div style="display:flex;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap">${e.status?dot(e.status):'<span class="c-inc">▲</span>'}${esc(e.titulo)}<span class="c-tag ${e.fonte==='ccm'?'ccm':''}">${e.fonte==='app'?'via app':'CCM'}</span></div>
+ <div style="font-size:13px;color:#4f6b69;margin-top:3px">${e.fonte==='app'?esc(e.nome+' · '+e.turma)+(temGps(e)?' · GPS ±'+esc(e.precisao)+' m':e.local?' · local: '+esc(e.local):''):''}${e.desvio?'<br>'+esc(e.desvio):''}${e.motivo?'<br>'+esc(e.motivo):''}${e.obs?esc(e.obs):''}</div></div></div>`).join('')||'<p style="margin:0;color:#4f6b69">Nenhum registro ainda.</p>'}
+function novoId(){let d=new Date(),L='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',p=d.toLocaleString('sv-SE',{timeZone:FUSO}).replace(/\D/g,'');return p.slice(0,8)+'-'+p.slice(8,12)+'-'+[...crypto.getRandomValues(new Uint8Array(5))].map(x=>L[x%32]).join('')}
+async function registrarEtapa(e){e.preventDefault();let st=$('eStatus').value,h=$('eHora').value,obs=$('eObs').value.trim();
+ if(!/^\d{2}:\d{2}$/.test(h)){toast('Informe o horário.');return}
+ $('eSalvar').disabled=true;$('eSalvar').textContent='Registrando…';
+ try{let j=await api({op:'etapa',token:cs.token,id:novoId(),om:cs.sel,data:cs.dia,status:st,hora:h,obs});if(!j.ok)throw new Error(j.erro);
+  cs.etapas.push({id:'',om:cs.sel,data:cs.dia,status:st,hora:h,obs,em:Date.now()});montar();render();$('eObs').value='';toast('Etapa registrada na planilha.');carregar()}
+ catch(err){toast('Não foi possível registrar: '+err.message)}
+ finally{if($('eSalvar')){$('eSalvar').disabled=false;$('eSalvar').textContent='Registrar'}}}
+
+// ----- incluir e editar OM -----
+const CAMPOS=[['fOm','om'],['fData','data'],['fTurma','turma'],['fProc','processo'],['fCusto','coletorCusto'],['fLocal','local'],['fArea','area'],['fRac','rac'],['fDesc','descricao']];
+const MARCAS=[['fPts','pts'],['fRed','vermelha'],['fInc','incluida'],['fCli','clienteInformado']];
+function abrirForm(o){cs.editando=o&&!o.fora?o:null;let base=o||{data:cs.dia,incluida:true};
+ $('cFormTitulo').textContent=cs.editando?'Editar OM '+o.om:o?'Completar dados da OM '+o.om:'Incluir OM na programação';
+ $('cFormSub').textContent=cs.editando?'O número e a data não mudam, para não perder os registros já ligados à OM.':o?'Esta OM chegou pelo app e ainda não está na programação.':'A OM aparece no painel com o ▲ de incluída.';
+ CAMPOS.forEach(([id,k])=>$(id).value=base[k]||'');MARCAS.forEach(([id,k])=>$(id).checked=!!base[k]);
+ if(!base.processo)$('fProc').value=procDe(base.turma);$('fArea').value=base.area||'';
+ $('fOm').readOnly=!!o;$('fData').readOnly=!!cs.editando;$('fErro').classList.add('hidden');
+ $('cModalOm').classList.add('hidden');$('cModalForm').classList.remove('hidden');(o?$('fTurma'):$('fOm')).focus()}
+$('cIncluir').onclick=()=>abrirForm(null);
+$('fTurma').addEventListener('input',()=>{$('fProc').value=procDe($('fTurma').value)});
+$('cForm').onsubmit=async e=>{e.preventDefault();let it={...(cs.editando||{})};CAMPOS.forEach(([id,k])=>it[k]=$(id).value.trim());MARCAS.forEach(([id,k])=>it[k]=$(id).checked);
+ it.om=it.om.replace(/\D/g,'');it.turma=it.turma.toUpperCase();it.rac=[...new Set(it.rac.toUpperCase().split(/[,;]+/).map(x=>x.trim()).filter(Boolean))].join(', ');
+ let erro=!/^\d{6,14}$/.test(it.om)?'Informe o número da OM, só com números.':!it.data?'Informe a data.':!it.turma?'Informe a turma.':'';
+ if(!erro&&!cs.editando&&cs.prog.some(p=>p.om===it.om&&p.data===it.data))erro='Essa OM já está na programação dessa data.';
+ if(erro){$('fErro').textContent=erro;$('fErro').classList.remove('hidden');return}
+ delete it.eventos;$('fSalvar').disabled=true;$('fSalvar').textContent='Salvando…';
+ try{let j=await api({op:'programacao',token:cs.token,modo:'salvar',linhas:[it]});if(!j.ok)throw new Error(j.erro);
+  $('cModalForm').classList.add('hidden');toast(cs.editando?'Dados da OM atualizados.':'OM '+it.om+' salva na programação.');
+  if(it.data!==cs.dia){cs.dia=it.data;$('cData').value=it.data}await carregar()}
+ catch(err){$('fErro').textContent=err.message;$('fErro').classList.remove('hidden')}
+ finally{$('fSalvar').disabled=false;$('fSalvar').textContent='Salvar'}};
+
+// ----- exportar -----
+$('cCsv').addEventListener('click',function(){let col=['OM','Data','Processo','Turma','Local','Área','Descrição','RAC','PTS','OM vermelha','Incluída','Fora da programação','Status atual','Último registro','Origem','Linha do tempo'];
+ let linhas=filtradas().map(o=>[o.om,o.data,o.processo,o.turma,o.local||o.localInf,o.area,o.descricao,o.rac,o.pts?'Sim':'Não',o.vermelha?'Sim':'Não',o.incluida?'Sim':'Não',o.fora?'Sim':'Não',o.status,o.ultimo?o.ultimo.hora+' '+o.ultimo.titulo:'',o.ultimo?(o.ultimo.fonte==='app'?'App':'CCM'):'',o.eventos.map(e=>`${e.hora} ${e.titulo} (${e.fonte==='app'?'app':'CCM'})${e.desvio?': '+e.desvio:''}${e.obs?': '+e.obs:''}`).join(' | ')]);
+ let csv=[col,...linhas].map(l=>l.map(x=>{x=String(x??'');if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');
+ this.download='ccm_'+cs.dia+'.csv';this.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+csv)});
+
+// ----- importar base SAP (mesma leitura do painel v28) -----
+$('cImportar').onclick=()=>$('cArquivo').click();
+function excelDate(v){if(typeof v==='number'||/^\d{5}(?:\.\d+)?$/.test(String(v||''))){let d=new Date(Date.UTC(1899,11,30)+Math.round(Number(v))*86400000);return d.toISOString().slice(0,10)}let s=String(v||'');if(/^\d{4}-\d\d-\d\d/.test(s))return s.slice(0,10);if(/^\d{2}\/\d{2}\/\d{4}/.test(s)){let a=s.split('/');return `${a[2].slice(0,4)}-${a[1]}-${a[0]}`}return ''}
+function fromTable(table){
+ if(!table?.length)return[];
+ const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ let headers=table[0].map(norm);
+ const get=(row,...names)=>{for(let name of names){let i=headers.indexOf(norm(name));if(i>=0&&row[i]!==undefined&&row[i]!==null&&String(row[i]).trim()!=='')return row[i]}return ''};
+ const yes=v=>['sim','s','yes','true','1','x','aplicavel','aplicável'].includes(String(v??'').trim().toLowerCase());
+ const no=v=>['não','nao','n','no','false','0',''].includes(String(v??'').trim().toLowerCase());
+ let result=[];
+ for(let row of table.slice(1)){
+  let om=String(get(row,'Ordem','Número da OM','Numero OM','Nº OM','OM')).trim().replace(/\.0$/,'');
+  if(!/^[0-9]{6,14}$/.test(om))continue;
+  let turma=String(get(row,'CenTrab respon.','Centro de trabalho responsável','Turma','Centro trabalho')).trim().toUpperCase();
+  let racParts=[];
+  for(let i=0;i<headers.length;i++){let h=headers[i];if(h==='rac'||h==='racs'||h==='racaplicavel'||/^rac[0-9]+$/.test(h)||h==='riscoscriticos'){
+   let val=String(row[i]??'').trim();if(!val||no(val))continue;if(yes(val)&&/^rac[0-9]+$/.test(h))val='RAC'+h.slice(3).padStart(2,'0');if(yes(val))continue;
+   racParts.push(...val.toUpperCase().split(/[,;|\n]+/).map(v=>v.trim()).filter(Boolean))}}
+  let ptsRaw=get(row,'PTS','PTS aplicável','Necessita PTS','Possui PTS','Permissão de trabalho seguro');
+  let redRaw=get(row,'OMVE','OM vermelha','OMVermelha','Vermelha','Ordem vermelha','Prioridade vermelha','É OM vermelha','Indicador OM vermelha','Classificação OM');
+  let redText=String(redRaw??'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let classif=String(get(row,'Classificação','Classificacao','Classificação da OM')||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let isRed=yes(redRaw)||['vermelha','om vermelha','omvermelha','red','vm','v'].includes(redText)||/\bom\s*vermelha\b/.test(redText)||classif==='vermelha'||classif==='om vermelha';
+  let area=String(get(row,'Área','Area','Área de atendimento')||'');
+  let proc=String(get(row,'Processo','Disciplina')||'');if(!['Civil','Elétrica','Hidráulica','Alpinismo'].includes(proc))proc=procDe(turma);
+  result.push({om,data:excelDate(get(row,'Data-base iníc.','Data programação','Data programada','Data'))||cs.dia,fimPrev:excelDate(get(row,'Data-base fim')),local:String(get(row,'Denominação','Local','Local execução')||''),coletorCusto:String(get(row,'Coletor de custo','Coletor custo','Centro de custo','CC')||''),instalacao:String(get(row,'Loc.instalação')||''),tipo:String(get(row,'Tipo de ordem')||''),descricao:String(get(row,'Texto breve','Descrição','Descricao')||''),statusUsuario:String(get(row,'Status usuário')||''),statusSistema:String(get(row,'Status sistema')||''),entrada:excelDate(get(row,'Data de entrada')),centro:String(get(row,'Centro trabalho')||''),tipoPrioridade:String(get(row,'Tipo prioridade')||''),turma,prioridade:String(get(row,'Prioridade')||''),processo:proc,area,rac:[...new Set(racParts)].join(', '),pts:yes(ptsRaw),vermelha:isRed,incluida:yes(get(row,'Incluída no dia','Incluida no dia')),
+   _imp:{rac:racParts.length>0,pts:String(ptsRaw).trim()!=='',vermelha:String(redRaw).trim()!==''||!!classif,area:!!area}});
+ }
+ return result}
+function parseCSV(text){let first=text.split(/\r?\n/)[0],delimiter=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';let result=[],row=[],v='',quoted=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){v+='"';i++}else quoted=!quoted}else if(c===delimiter&&!quoted){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(v);if(row.some(x=>x!==''))result.push(row);row=[];v=''}else v+=c}row.push(v);if(row.some(x=>x!==''))result.push(row);return result}
+async function xlsxTable(file){let b=new Uint8Array(await file.arrayBuffer()),dv=new DataView(b.buffer),files={};let eocd=-1;for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}if(eocd<0)throw Error('Arquivo XLSX inválido.');let count=dv.getUint16(eocd+10,true),pos=dv.getUint32(eocd+16,true),decoder=new TextDecoder();for(let k=0;k<count;k++){if(dv.getUint32(pos,true)!==0x02014b50)throw Error('Estrutura ZIP inválida.');let method=dv.getUint16(pos+10,true),size=dv.getUint32(pos+20,true),nl=dv.getUint16(pos+28,true),el=dv.getUint16(pos+30,true),cl=dv.getUint16(pos+32,true),off=dv.getUint32(pos+42,true),name=decoder.decode(b.slice(pos+46,pos+46+nl));if(dv.getUint32(off,true)!==0x04034b50)throw Error('Entrada ZIP inválida.');let start=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),raw=b.slice(start,start+size);if(name==='xl/sharedStrings.xml'||name.startsWith('xl/worksheets/')){if(method===8){let ds=new DecompressionStream('deflate-raw');raw=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(ds)).arrayBuffer())}else if(method!==0)throw Error('Compactação não suportada.');files[name]=decoder.decode(raw)}pos+=46+nl+el+cl}let xml=s=>new DOMParser().parseFromString(s,'application/xml');let shared=[];if(files['xl/sharedStrings.xml']){shared=[...xml(files['xl/sharedStrings.xml']).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join(''))}let sheet=files['xl/worksheets/sheet1.xml'];if(!sheet)throw Error('A primeira aba da planilha não foi encontrada.');let table=[];for(let row of xml(sheet).getElementsByTagName('row')){let vals=[];for(let c of row.getElementsByTagName('c')){let col=(c.getAttribute('r')||'').match(/[A-Z]+/)?.[0]||'A',n=0;for(let ch of col)n=n*26+ch.charCodeAt(0)-64;let v=c.getElementsByTagName('v')[0]?.textContent??'',type=c.getAttribute('t');if(type==='s')v=shared[Number(v)]??'';else if(type==='inlineStr')v=[...c.getElementsByTagName('t')].map(t=>t.textContent).join('');vals[n-1]=v}table.push(vals)}return table}
+$('cArquivo').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;$('cImportar').disabled=true;
+ try{let tab=file.name.toLowerCase().endsWith('.xlsx')?await xlsxTable(file):parseCSV((await file.text()).replace(/^\ufeff/,''));let itens=fromTable(tab);
+  if(!itens.length)throw new Error('Não encontrei as colunas do SAP (Ordem, CenTrab respon., Data-base iníc.).');
+  let novos=0,atual=0;for(let i=0;i<itens.length;i+=200){$('cImportar').textContent=`Enviando ${Math.min(i+200,itens.length)} de ${itens.length}…`;
+   let j=await api({op:'programacao',token:cs.token,modo:'importar',linhas:itens.slice(i,i+200)});if(!j.ok)throw new Error(j.erro);novos+=j.novos;atual+=j.atualizados}
+  let dias=[...new Set(itens.map(x=>x.data))].sort();if(!dias.includes(cs.dia)){cs.dia=dias[0];$('cData').value=cs.dia}
+  toast(`Importação concluída: ${novos} OM(s) novas e ${atual} atualizada(s). Status e históricos foram preservados.`);await carregar()}
+ catch(err){toast('Erro na importação: '+err.message)}
+ finally{$('cImportar').disabled=false;$('cImportar').textContent='Importar base SAP';e.target.value=''}});
+
+rota();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
